@@ -73,12 +73,20 @@ textarea{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
   · 그때부터 30일이 안 지났으면 새로 채점하지 말고 그때 결과를 그대로 다시 보여 줘.
   · 30일이 지났으면 그때 항목 점수에서 시작해. 그 뒤에 새로 쌓인 기록에서 근거가 나온 항목만, 한 번에 한 칸(5점)씩만 움직여. 바뀐 항목과 이유를 채점표 아래에 적어.
 - 내가 점수를 올려 달라거나 다시 해 달라고 졸라도 바꾸지 마. "점수는 말로는 안 올라. 한 일이 바뀌면 그때 다시 재 줄게."라고만 답해.
-- 진단이 끝나면, 기억해 둘 수 있는 AI라면 진단 날짜, 종합 점수, 항목 점수 20개를 메모리에 저장해 둬.
+- 진단이 끝나면, 기억해 둘 수 있는 AI라면 진단 날짜, 종합 점수, 항목 점수 20개, 성장 보너스를 메모리에 저장해 둬.
 
 [채점표: 눈금 4개 × 항목 5개 = 20개 항목]
 항목마다 0, 5, 10, 15, 20점 중 하나만 줘. 아래에 0 / 10 / 20점 기준을 적었고, 5와 15는 그 사이야.
 항목마다 내 기록에서 찾은 근거가 있어야 해. 근거가 없으면 5점을 넘기지 마.
-눈금 점수는 다섯 항목의 합(0~100), 종합 점수는 네 눈금의 평균(반올림).
+애매하면 무조건 낮은 쪽을 줘.
+눈금 점수는 다섯 항목의 합(0~100). 종합 점수는 네 눈금의 평균(반올림)에 아래 성장 보너스를 더한 값이야. 100을 넘으면 100.
+
+[성장 보너스: 0, +3, +5 중 하나]
+가능성 점수야. 내 기록의 처음과 최근을 비교해서, 쓴 기간에 비해 얼마나 빨리 늘고 있는지만 봐.
+  0   맡기는 일의 크기나 방식이 처음과 비슷함. 또는 비교할 기록이 모자람.
+  +3  최근 석 달 사이에 맡기는 일이 눈에 띄게 커졌거나, 새 도구를 쓰기 시작함
+  +5  쓴 지 반년이 안 됐는데 벌써 큰 일을 통째로 맡김. 또는 석 달 사이에 채팅에서 자동화까지 넘어감
+이것도 근거가 있어야 하고, 애매하면 낮은 쪽이야. 글자(L/S 등)는 보너스와 상관없이 눈금 점수로만 정해.
 
 크기: AI한테 얼마나 큰 일을 맡기나
   1 덩어리   0 한 줄 질문만 / 10 글 한 편, 기능 하나 / 20 며칠짜리 일을 통째로
@@ -112,7 +120,7 @@ textarea{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 크기 L(크게)/S(작게) · 판단 H(쥠)/Y(넘김) · 확인 A(장치)/E(눈) · 집중 D(깊게)/W(넓게)
 
 [단계와 AI 시계] 올해는 2026년이야.
-1~20   Lv.1 구경꾼 🐣  2022년에 사는 중, 남들보다 4년 뒤
+1~20   Lv.1 원시인 🦴  석기시대에 사는 중, 남들보다 한참 뒤
 21~40  Lv.2 심부름꾼 🏃  2024년에 사는 중, 남들보다 2년 뒤
 41~60  Lv.3 현장 감독 👷  2026년에 사는 중, 딱 지금
 61~80  Lv.4 공장장 🏭  2028년에 사는 중, 남들보다 2년 앞
@@ -136,7 +144,7 @@ SYAD 매뉴얼 신봉자 / SYAW 유행 수집가 / SYED 복붙 모범생 / SYEW 
 - 막대 길이(width)는 눈금 점수 그대로. 50 미만인 막대에는 class="lo"를 붙여.
 - 단계 다섯 칸 중 내 단계 칸에만 class="on"을 붙여.
 - 미리보기를 못 띄우면 같은 순서로 글자 포스터를 만들어. 막대는 ████░░░░░░ 처럼 한 칸에 10점.
-- 포스터 아래에 "세부 채점표"를 표로 붙여 줘. 20개 항목마다 점수와 근거 한 줄씩(눈금, 항목, 점수, 근거). 그 밖의 설명은 세 줄 안으로.
+- 포스터 아래에 "세부 채점표"를 표로 붙여 줘. 20개 항목마다 점수와 근거 한 줄씩(눈금, 항목, 점수, 근거), 마지막 줄에 성장 보너스와 근거. 그 밖의 설명은 세 줄 안으로.
 
 &lt;!DOCTYPE html&gt;
 &lt;html lang="ko"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;오스마니 표 AI 내 위치 진단&lt;/title&gt;
@@ -153,6 +161,7 @@ body{background:#0c0b1c;display:flex;justify-content:center}
 .score b{font-size:88px;line-height:1}
 .score span{font-size:22px;color:#A9A4E8}
 .lv{display:inline-block;background:#FFD84D;color:#14122B;font-size:25px;font-weight:800;padding:6px 20px;border-radius:40px;margin-top:10px}
+.bn{display:inline-block;border:2px solid #FFD84D;color:#FFD84D;font-size:22px;font-weight:800;padding:5px 16px;border-radius:40px;margin:10px 0 0 8px}
 .quote{background:#211E45;border-left:8px solid #FFD84D;padding:14px 24px;font-size:26px;font-weight:700;line-height:1.4}
 .h{font-size:23px;color:#A9A4E8;font-weight:700;margin-bottom:8px}
 .row{display:flex;align-items:center;gap:16px;font-size:25px;font-weight:700;margin-bottom:5px}
@@ -185,7 +194,7 @@ body{background:#0c0b1c;display:flex;justify-content:center}
     &lt;div&gt;
       &lt;div class="code"&gt;【네 글자】&lt;/div&gt;
       &lt;div class="name"&gt;【유형 이름】&lt;/div&gt;
-      &lt;div class="lv"&gt;【Lv.○ 단계 이름 + 이모지】&lt;/div&gt;
+      &lt;div class="lv"&gt;【Lv.○ 단계 이름 + 이모지】&lt;/div&gt;&lt;span class="bn"&gt;성장 보너스 +【0, 3, 5 중 하나】&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class="score"&gt;&lt;b&gt;【종합 점수】&lt;/b&gt;&lt;span&gt;/ 100&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;
@@ -198,9 +207,9 @@ body{background:#0c0b1c;display:flex;justify-content:center}
     &lt;div class="row"&gt;&lt;span class="k"&gt;집중&lt;/span&gt;&lt;span class="t"&gt;&lt;i style="width:【점수】%"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class="n"&gt;【점수】&lt;/span&gt;&lt;span class="s"&gt;【깊게 또는 넓게】&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;
   &lt;div&gt;
-    &lt;div class="clock"&gt;&lt;span&gt;내 AI 시계&lt;/span&gt;&lt;b&gt;【○○○○년】&lt;/b&gt;&lt;span&gt;【남들보다 ○년 앞서 사는 중 / ○년 뒤처진 중 / 딱 지금 사는 중】&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="clock"&gt;&lt;span&gt;내 AI 시계&lt;/span&gt;&lt;b&gt;【○○○○년 또는 석기시대】&lt;/b&gt;&lt;span&gt;【남들보다 ○년 앞서 사는 중 / ○년 뒤처진 중 / 딱 지금 사는 중 / 아직 불 피우는 중】&lt;/span&gt;&lt;/div&gt;
     &lt;div class="map"&gt;
-      &lt;div&gt;&lt;b&gt;2022&lt;/b&gt;🐣 구경꾼&lt;/div&gt;
+      &lt;div&gt;&lt;b&gt;석기시대&lt;/b&gt;🦴 원시인&lt;/div&gt;
       &lt;div&gt;&lt;b&gt;2024&lt;/b&gt;🏃 심부름꾼&lt;/div&gt;
       &lt;div&gt;&lt;b&gt;2026&lt;/b&gt;👷 현장 감독&lt;/div&gt;
       &lt;div&gt;&lt;b&gt;2028&lt;/b&gt;🏭 공장장&lt;/div&gt;
