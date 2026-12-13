@@ -105,7 +105,7 @@ textarea{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 
   <div class="h"><i>02</i><b>이렇게 나와</b></div>
   <div class="shot"><img src="card.png?v=a9da8402" alt="진단서 첫 화면 예시. 문어발 공장장, 79점, 2030년 판정 도장, 눈금 네 개 막대, 팩폭 한 줄이 담겨 있다."></div>
-  <details class="more"><summary>아래쪽까지 전부 보기</summary><img src="sample.png?v=81d778d9" loading="lazy" alt="진단서 전체 예시. 항목별 소견, AI 시계, 2050년 계급 피라미드, 특이 사항, 팩폭, 처방전이 이어진다."></details>
+  <details class="more"><summary>아래쪽까지 전부 보기</summary><img src="sample.png?v=920cda9e" loading="lazy" alt="진단서 전체 예시. 항목별 소견, AI 시계, 2050년 계급 피라미드, 특이 사항, 팩폭, 처방전이 이어진다."></details>
 
   <div class="h"><i>03</i><b>만든 곳</b></div>
   <a class="ig" href="https://www.instagram.com/now.trending.kr/" target="_blank" rel="noopener"><div><b>핫이슈 1분 정리 · 유행탐지기</b><span>인스타 @now.trending.kr 팔로우하기</span></div></a>
@@ -224,7 +224,7 @@ textarea{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 - 발급 번호는 진단 날짜 여덟 자리-종합 점수야. 예: 20261213-79
 - 첫 화면 카드는 글자 수를 지켜서 넘치지 않게 해.
 - 미리보기를 못 띄우면 같은 순서로 글자 포스터를 만들어. 막대는 ████░░░░░░ 처럼 한 칸에 10점.
-- "친구한테 자랑하기" 칸의 한 줄도 내 결과로 채워. 그 줄 끝의 링크 주소와 맨 아래 "고칠 데 있어?" 칸은 한 글자도 바꾸지 마. 주소에 든 영어는 그대로 둬.
+- "결과 공유하기" 칸의 한 줄도 내 결과로 채워. 그 줄 끝의 링크 주소와 맨 아래 "고칠 데 있어?" 칸은 한 글자도 바꾸지 마. 주소에 든 영어는 그대로 둬.
 - 세부 채점표 아래에 그 자랑 한 줄을 글로 한 번 더 적어 줘. 미리보기가 안 뜨는 사람도 복사해서 보낼 수 있게.
 - 포스터 아래에 "세부 채점표"를 표로 붙여 줘. 20개 항목마다 점수와 근거 한 줄씩(눈금, 항목, 점수, 근거), 마지막 줄에 성장 보너스와 근거. 그 밖의 설명은 세 줄 안으로.
 
@@ -357,6 +357,7 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
 .sh b{font-size:19px;font-weight:900;letter-spacing:-.03em}
 .sh p{font-size:15px;line-height:1.5;color:#D8CFBB;margin:8px 0 12px;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 .sh button{font-family:inherit;font-size:15px;font-weight:900;color:#fff;background:var(--c);border:0;border-radius:20px;padding:9px 18px;cursor:pointer}
+.sh button+button{background:transparent;border:2px solid #7A7262;color:#F4EFE3;margin-left:8px;padding:7px 16px}
 .sh small{display:block;font-size:12px;color:#A39A86;margin-top:10px}
 .fb{margin-top:24px;border:2px solid var(--ink);border-radius:4px;padding:16px 18px;font-size:15px;line-height:1.55}
 .fb b{display:block;font-size:18px;font-weight:900;letter-spacing:-.03em;margin-bottom:4px}
@@ -390,7 +391,7 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
   &lt;div class="cta"&gt;&lt;span class="bar"&gt;&lt;/span&gt;&lt;p&gt;&lt;b&gt;너는 몇 년도에 살아?&lt;/b&gt;인스타 @now.trending.kr 프로필 링크 · 태그하면 스토리에 소개&lt;/p&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;div class="dt"&gt;
-  &lt;div class="sh"&gt;&lt;b&gt;친구한테 자랑하기&lt;/b&gt;&lt;p id="shtx"&gt;나 AI 진단 해 봤는데 【내 단계 연도 ○○○○년】에 살고 있대. 【유형 이름】 【종합 점수】점. 너는 몇 년도야? https://nowtrending-kr.github.io/ai-position/&lt;/p&gt;&lt;button type="button" id="shbt"&gt;이 글 복사하기&lt;/button&gt;&lt;small&gt;첫 화면을 캡처해서 스토리에 올리고 @now.trending.kr 태그하면 소개해 줄게.&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="sh"&gt;&lt;b&gt;결과 공유하기&lt;/b&gt;&lt;p id="shtx"&gt;나 AI 진단 해 봤는데 【내 단계 연도 ○○○○년】에 살고 있대. 【유형 이름】 【종합 점수】점. 너는 몇 년도야? https://nowtrending-kr.github.io/ai-position/&lt;/p&gt;&lt;button type="button" id="shbt"&gt;결과 공유하기&lt;/button&gt;&lt;button type="button" id="shcp"&gt;글만 복사&lt;/button&gt;&lt;small&gt;첫 화면을 캡처해서 스토리에 올리고 @now.trending.kr 태그하면 소개해 줄게.&lt;/small&gt;&lt;/div&gt;
   &lt;div class="h" style="margin-top:20px"&gt;&lt;i&gt;01&lt;/i&gt;&lt;b&gt;항목별 소견&lt;/b&gt;&lt;small&gt;막대가 길수록 앞서 나가는 쪽&lt;/small&gt;&lt;/div&gt;
   &lt;div class="ax"&gt;&lt;div class="l"&gt;&lt;span class="k"&gt;자동화&lt;small&gt;일을 손으로 하나, 시스템으로 돌리나&lt;/small&gt;&lt;/span&gt;&lt;span class="n"&gt;&lt;b&gt;【점수】&lt;/b&gt;【시스템이 함 또는 손으로 함】&lt;/span&gt;&lt;/div&gt;&lt;div class="t"&gt;&lt;i style="width:【점수】%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class="ax"&gt;&lt;div class="l"&gt;&lt;span class="k"&gt;주도권&lt;small&gt;방향과 마지막 결정을 누가 쥐나&lt;/small&gt;&lt;/span&gt;&lt;span class="n"&gt;&lt;b&gt;【점수】&lt;/b&gt;【내가 쥠 또는 AI가 쥠】&lt;/span&gt;&lt;/div&gt;&lt;div class="t"&gt;&lt;i style="width:【점수】%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
@@ -446,7 +447,7 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
   &lt;div class="foot"&gt;&lt;span&gt;재미로 보는 비공식 진단 · 애디 오스마니의 글에서 틀을 따옴&lt;/span&gt;&lt;a href="https://www.instagram.com/now.trending.kr/" target="_blank" rel="noopener"&gt;&lt;b&gt;인스타 @now.trending.kr →&lt;/b&gt;&lt;/a&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;script&gt;(function(){var b=document.getElementById('shbt'),p=document.getElementById('shtx');if(!b||!p)return;b.addEventListener('click',function(){var t=p.textContent;function ok(){b.textContent='복사됐어. 붙여 넣어 봐'}function no(){var r=document.createRange();r.selectNodeContents(p);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var d=false;try{d=document.execCommand('copy')}catch(e){}if(d){ok()}else{b.textContent='글을 길게 눌러 복사해 줘'}}if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,no)}else{no()}})})();&lt;/script&gt;
+&lt;script&gt;(function(){var b=document.getElementById('shbt'),c=document.getElementById('shcp'),p=document.getElementById('shtx');if(!b||!p)return;function cp(el){var t=p.textContent;function ok(){el.textContent='복사됐어. 붙여 넣어 봐'}function no(){var r=document.createRange();r.selectNodeContents(p);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var d=false;try{d=document.execCommand('copy')}catch(e){}if(d){ok()}else{el.textContent='글을 길게 눌러 복사해 줘'}}if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,no)}else{no()}}b.addEventListener('click',function(){if(navigator.share){navigator.share({text:p.textContent}).catch(function(e){if(!e||e.name!=='AbortError'){cp(b)}})}else{cp(b)}});if(c){c.addEventListener('click',function(){cp(c)})}})();&lt;/script&gt;
 &lt;/body&gt;&lt;/html&gt;
 </textarea>
 <script>
