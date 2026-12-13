@@ -104,8 +104,8 @@ textarea{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
   <p class="n">코드만 보이면 "미리보기로 보여 줘"라고 한 번 더 말해 봐. 지난 대화를 못 보는 AI는 질문 5개를 먼저 물어.</p>
 
   <div class="h"><i>02</i><b>이렇게 나와</b></div>
-  <div class="shot"><img src="card.png?v=a9da8402" alt="진단서 첫 화면 예시. 문어발 공장장, 79점, 2030년 판정 도장, 눈금 네 개 막대, 팩폭 한 줄이 담겨 있다."></div>
-  <details class="more"><summary>아래쪽까지 전부 보기</summary><img src="sample.png?v=259a4769" loading="lazy" alt="진단서 전체 예시. 항목별 소견, AI 시계, 2050년 계급 피라미드, 특이 사항, 팩폭, 처방전이 이어진다."></details>
+  <div class="shot"><img src="card.png?v=079fc1b3" alt="진단서 첫 화면 예시. 문어발 공장장, 79점, 2030년 판정 도장, 눈금 네 개 막대, 팩폭 한 줄이 담겨 있다."></div>
+  <details class="more"><summary>아래쪽까지 전부 보기</summary><img src="sample.png?v=dea04b71" loading="lazy" alt="진단서 전체 예시. 항목별 소견, AI 시계, 2050년 계급 피라미드, 특이 사항, 팩폭, 처방전이 이어진다."></details>
 
   <div class="h"><i>03</i><b>만든 곳</b></div>
   <a class="ig" href="https://www.instagram.com/now.trending.kr/" target="_blank" rel="noopener"><div><b>핫이슈 1분 정리 · 유행탐지기</b><span>인스타 @now.trending.kr 팔로우하기</span></div></a>
@@ -241,6 +241,7 @@ textarea{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 - "오스마니가 누구야?" 칸의 글은 한 글자도 바꾸지 마.
 - 맨 위 --c 자리에는 내 단계 색(위 단계 표의 색)을 넣어.
 - 연표(class="tl")에는 내 단계 번호를 붙여: 원시인 at1, 반복 알바 at2, 현장 감독 at3, 공장장 at4, 총지휘자 at5.
+- 도장용 계급 이름은 짧게 이 다섯 중 하나야: 총지휘자 AI 귀족, 공장장 AI 영주, 현장 감독 AI 평민, 반복 알바 AI 조수, 원시인 보호 대상. 귀족과 영주는 지배 계층, 나머지는 피지배 계층.
 - 상위 %는 위 단계 표에 적힌 글자 그대로 써(예: 상위 7%, 하위 30%). 네가 계산하지 마.
 - 성명 칸에는 네가 아는 내 이름이나 별명을 써. 모르면 "익명".
 - 발급 번호는 진단 날짜 여덟 자리-종합 점수야. 예: 20261213-79
@@ -251,7 +252,7 @@ textarea{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 - 포스터 아래에 "세부 채점표"를 표로 붙여 줘. 20개 항목마다 점수와 근거 한 줄씩(눈금, 항목, 점수, 근거), 마지막 줄에 성장 보너스와 근거. 그 밖의 설명은 세 줄 안으로.
 
 &lt;!DOCTYPE html&gt;
-&lt;html lang="ko"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;오스마니 표 AI 내 위치 진단서&lt;/title&gt;
+&lt;html lang="ko"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;AI 실력·미래 계급 판정서 | 오스마니 표 AI 내 위치 진단&lt;/title&gt;
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"&gt;
 &lt;style&gt;
 *{box-sizing:border-box;margin:0;padding:0}
@@ -390,19 +391,19 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
 &lt;div class="p" style="--c:【내 단계 색】"&gt;
 &lt;div class="card"&gt;
   &lt;div&gt;
-    &lt;div class="top"&gt;&lt;span&gt;&lt;b&gt;오스마니 표&lt;/b&gt; · 비공식 진단&lt;/span&gt;&lt;span&gt;발급 【날짜 여덟 자리-종합 점수】&lt;/span&gt;&lt;/div&gt;
-    &lt;div class="ttl"&gt;AI 내 위치 진단서&lt;/div&gt;
+    &lt;div class="top"&gt;&lt;span&gt;&lt;b&gt;오스마니 표&lt;/b&gt; · AI 내 위치 진단&lt;/span&gt;&lt;span&gt;발급 【날짜 여덟 자리-종합 점수】&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="ttl"&gt;AI 계급 판정서&lt;/div&gt;
   &lt;/div&gt;
   &lt;div class="info"&gt;&lt;div&gt;&lt;small&gt;성명&lt;/small&gt;【내 이름이나 별명, 모르면 익명】 님&lt;/div&gt;&lt;div&gt;&lt;small&gt;담당 AI&lt;/small&gt;【너의 이름】&lt;/div&gt;&lt;div&gt;&lt;small&gt;진단일&lt;/small&gt;【2026.00.00】&lt;/div&gt;&lt;/div&gt;
   &lt;div&gt;
     &lt;div class="verd"&gt;
-      &lt;div class="lvl"&gt;판정&lt;b&gt;【○단계 + 단계 이름 + 이모지】&lt;/b&gt;&lt;/div&gt;
-      &lt;div class="stamp"&gt;&lt;b&gt;【내 단계 연도 ○○○○년】&lt;/b&gt;&lt;span&gt;판정&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="lvl"&gt;지금 실력 · 【내 단계 연도 ○○○○년】 수준&lt;b&gt;【○단계 + 단계 이름 + 이모지】&lt;/b&gt;&lt;/div&gt;
+      &lt;div class="stamp"&gt;&lt;b&gt;【도장용 계급 이름】&lt;/b&gt;&lt;span&gt;2050 계급&lt;/span&gt;&lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="type"&gt;【유형 이름】&lt;/div&gt;
     &lt;div class="words"&gt;【낱말 넷. 예: 시스템이 함 · 내가 쥠 · 자동 검사 · 판 넓힘】&lt;/div&gt;
   &lt;/div&gt;
-  &lt;div class="sc"&gt;&lt;span class="n"&gt;【종합 점수】&lt;/span&gt;&lt;div class="r"&gt;&lt;small&gt;100점 만점&lt;/small&gt;&lt;b&gt;【남들보다 ○년 앞서 사는 중 또는 남들보다 ○년 뒤처진 중】&lt;/b&gt;&lt;em&gt;성장 보너스 +【0, 3, 5 중 하나】&lt;/em&gt;&lt;em class="tp"&gt;【내 단계의 상위 %】&lt;/em&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="sc"&gt;&lt;span class="n"&gt;【종합 점수】&lt;/span&gt;&lt;div class="r"&gt;&lt;small&gt;지금 AI 실력 · 100점 만점&lt;/small&gt;&lt;b&gt;【남들보다 ○년 앞서 사는 중 또는 남들보다 ○년 뒤처진 중】&lt;/b&gt;&lt;em&gt;성장 보너스 +【0, 3, 5 중 하나】&lt;/em&gt;&lt;em class="tp"&gt;【내 단계의 상위 %】&lt;/em&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class="mb"&gt;
     &lt;span&gt;자동화&lt;/span&gt;&lt;span class="t"&gt;&lt;i style="width:【점수】%"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class="v"&gt;【점수】&lt;/span&gt;
     &lt;span&gt;주도권&lt;/span&gt;&lt;span class="t"&gt;&lt;i style="width:【점수】%"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class="v"&gt;【점수】&lt;/span&gt;
@@ -410,10 +411,10 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
     &lt;span&gt;확장&lt;/span&gt;&lt;span class="t"&gt;&lt;i style="width:【점수】%"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class="v"&gt;【점수】&lt;/span&gt;
   &lt;/div&gt;
   &lt;div class="say"&gt;【첫 번째 팩폭, 40자 안쪽】&lt;/div&gt;
-  &lt;div class="cta"&gt;&lt;span class="bar"&gt;&lt;/span&gt;&lt;p&gt;&lt;b&gt;너는 몇 년도에 살아?&lt;/b&gt;인스타 @now.trending.kr 프로필 링크 · 태그하면 스토리에 소개&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="cta"&gt;&lt;span class="bar"&gt;&lt;/span&gt;&lt;p&gt;&lt;b&gt;너는 2050년에 무슨 계급이야?&lt;/b&gt;인스타 @now.trending.kr 프로필 링크 · 태그하면 스토리에 소개&lt;/p&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;div class="dt"&gt;
-  &lt;div class="sh"&gt;&lt;b&gt;결과 공유하기&lt;/b&gt;&lt;p id="shtx"&gt;나 AI 진단 해 봤는데 【내 단계 연도 ○○○○년】에 살고 있대. 【유형 이름】 【종합 점수】점. 너는 몇 년도야? https://nowtrending-kr.github.io/ai-position/&lt;/p&gt;&lt;button type="button" id="shbt"&gt;결과 공유하기&lt;/button&gt;&lt;button type="button" id="shcp"&gt;글만 복사&lt;/button&gt;&lt;small&gt;첫 화면을 캡처해서 스토리에 올리고 @now.trending.kr 태그하면 소개해 줄게.&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="sh"&gt;&lt;b&gt;결과 공유하기&lt;/b&gt;&lt;p id="shtx"&gt;나 AI 실력으로 미래 계급 판정받았는데 2050년에 【도장용 계급 이름】(【지배 계층 또는 피지배 계층】)래. 지금 실력은 【유형 이름】 【종합 점수】점. 너는 무슨 계급이야? https://nowtrending-kr.github.io/ai-position/&lt;/p&gt;&lt;button type="button" id="shbt"&gt;결과 공유하기&lt;/button&gt;&lt;button type="button" id="shcp"&gt;글만 복사&lt;/button&gt;&lt;small&gt;첫 화면을 캡처해서 스토리에 올리고 @now.trending.kr 태그하면 소개해 줄게.&lt;/small&gt;&lt;/div&gt;
   &lt;div class="h" style="margin-top:20px"&gt;&lt;i&gt;01&lt;/i&gt;&lt;b&gt;항목별 소견&lt;/b&gt;&lt;small&gt;막대가 길수록 앞서 나가는 쪽&lt;/small&gt;&lt;/div&gt;
   &lt;div class="ax"&gt;&lt;div class="l"&gt;&lt;span class="k"&gt;자동화&lt;small&gt;일을 손으로 하나, 시스템으로 돌리나&lt;/small&gt;&lt;/span&gt;&lt;span class="n"&gt;&lt;b&gt;【점수】&lt;/b&gt;【시스템이 함 또는 손으로 함】&lt;/span&gt;&lt;/div&gt;&lt;div class="t"&gt;&lt;i style="width:【점수】%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class="ax"&gt;&lt;div class="l"&gt;&lt;span class="k"&gt;주도권&lt;small&gt;방향과 마지막 결정을 누가 쥐나&lt;/small&gt;&lt;/span&gt;&lt;span class="n"&gt;&lt;b&gt;【점수】&lt;/b&gt;【내가 쥠 또는 AI가 쥠】&lt;/span&gt;&lt;/div&gt;&lt;div class="t"&gt;&lt;i style="width:【점수】%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
