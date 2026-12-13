@@ -105,7 +105,7 @@ textarea{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 
   <div class="h"><i>02</i><b>이렇게 나와</b></div>
   <div class="shot"><img src="card.png?v=079fc1b3" alt="진단서 첫 화면 예시. 문어발 공장장, 79점, 2030년 판정 도장, 눈금 네 개 막대, 팩폭 한 줄이 담겨 있다."></div>
-  <details class="more"><summary>아래쪽까지 전부 보기</summary><img src="sample.png?v=dea04b71" loading="lazy" alt="진단서 전체 예시. 항목별 소견, AI 시계, 2050년 계급 피라미드, 특이 사항, 팩폭, 처방전이 이어진다."></details>
+  <details class="more"><summary>아래쪽까지 전부 보기</summary><img src="sample.png?v=4388e748" loading="lazy" alt="진단서 전체 예시. 항목별 소견, AI 시계, 2050년 계급 피라미드, 특이 사항, 팩폭, 처방전이 이어진다."></details>
 
   <div class="h"><i>03</i><b>만든 곳</b></div>
   <a class="ig" href="https://www.instagram.com/now.trending.kr/" target="_blank" rel="noopener"><div><b>핫이슈 1분 정리 · 유행탐지기</b><span>인스타 @now.trending.kr 팔로우하기</span></div></a>
@@ -346,6 +346,14 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
 .pm .spin i:nth-child(2){transform:rotateY(90deg) translateZ(14cqw) rotateX(30.47deg);filter:brightness(.8)}
 .pm .spin i:nth-child(3){transform:rotateY(180deg) translateZ(14cqw) rotateX(30.47deg);filter:brightness(.64)}
 .pm .spin i:nth-child(4){transform:rotateY(270deg) translateZ(14cqw) rotateX(30.47deg);filter:brightness(.9)}
+.pm .spin i::after{content:"";position:absolute;left:0;width:100%;height:20%;background:#E5281C;animation:pmb 1.1s ease-in-out infinite}
+@keyframes pmb{0%,100%{opacity:1;filter:drop-shadow(0 0 0 #E5281C)}50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.pm .spin i::after{animation:none}}
+.pm.me1 .spin i::after{top:0%;clip-path:polygon(50.00% 0.0%,50.00% 0.0%,60.00% 100.0%,40.00% 100.0%,50.00% 0.0%,49.60% 30.0%,43.90% 87.0%,56.10% 87.0%,50.40% 30.0%,49.60% 30.0%)}
+.pm.me2 .spin i::after{top:20%;clip-path:polygon(40.00% 0.0%,60.00% 0.0%,70.00% 100.0%,30.00% 100.0%,40.00% 0.0%,41.30% 13.0%,33.90% 87.0%,66.10% 87.0%,58.70% 13.0%,41.30% 13.0%)}
+.pm.me3 .spin i::after{top:40%;clip-path:polygon(30.00% 0.0%,70.00% 0.0%,80.00% 100.0%,20.00% 100.0%,30.00% 0.0%,31.30% 13.0%,23.90% 87.0%,76.10% 87.0%,68.70% 13.0%,31.30% 13.0%)}
+.pm.me4 .spin i::after{top:60%;clip-path:polygon(20.00% 0.0%,80.00% 0.0%,90.00% 100.0%,10.00% 100.0%,20.00% 0.0%,21.30% 13.0%,13.90% 87.0%,86.10% 87.0%,78.70% 13.0%,21.30% 13.0%)}
+.pm.me5 .spin i::after{top:80%;clip-path:polygon(10.00% 0.0%,90.00% 0.0%,100.00% 100.0%,0.00% 100.0%,10.00% 0.0%,11.30% 13.0%,3.90% 87.0%,96.10% 87.0%,88.70% 13.0%,11.30% 13.0%)}
 @media (prefers-reduced-motion:reduce){.pm .spin{animation:none;transform:rotateX(-12deg) rotateY(35deg)}}
 .lab&gt;small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--sub);margin:14px 0 2px}
 .lab&gt;small:first-child{margin-top:0}
