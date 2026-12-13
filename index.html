@@ -99,7 +99,7 @@ textarea{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 
   <div class="h"><i>02</i><b>이렇게 나와</b></div>
   <div class="shot"><img src="card.png?v=babaae99" alt="진단서 첫 화면 예시. 문어발 공장장, 79점, 2030년 판정 도장, 눈금 네 개 막대, 팩폭 한 줄이 담겨 있다."></div>
-  <details class="more"><summary>아래쪽까지 전부 보기</summary><img src="sample.png?v=afb1979b" loading="lazy" alt="진단서 전체 예시. 항목별 소견, AI 시계, 2050년 계급 피라미드, 특이 사항, 팩폭, 처방전이 이어진다."></details>
+  <details class="more"><summary>아래쪽까지 전부 보기</summary><img src="sample.png?v=4f0d09be" loading="lazy" alt="진단서 전체 예시. 항목별 소견, AI 시계, 2050년 계급 피라미드, 특이 사항, 팩폭, 처방전이 이어진다."></details>
 
   <div class="h"><i>03</i><b>만든 곳</b></div>
   <a class="ig" href="https://www.instagram.com/now.trending.kr/" target="_blank" rel="noopener"><div><b>핫이슈 1분 정리 · 유행탐지기</b><span>인스타 @now.trending.kr 팔로우하기</span></div></a>
@@ -206,7 +206,7 @@ textarea{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 [내보내는 방법]
 결과는 진단서 모양의 긴 포스터 하나로만 보여 줘. 맨 위 첫 화면은 캡처해서 인스타 스토리에 올리는 카드야. 아래 HTML 틀에서 【 】 부분만 내 결과로 바꿔서 미리보기(아티팩트나 캔버스)로 띄워. 틀의 모양, 색, 크기는 건드리지 마.
 - 막대 길이(width)는 눈금 점수 그대로. 50 미만인 막대에는 class="lo"를 붙여.
-- 단계 다섯 칸 중 내 단계 칸에만 class="on"을 붙여. 2050년 계급 피라미드는 두 군데야. 세모 그림(class="tri") 다섯 칸과 그 옆 이름(class="lab") 다섯 줄에서, 내 계급 자리에만 class="on"을 붙여. 둘 다 위에서부터 귀족, 영주, 평민, 조수, 보호 대상 순서야.
+- 단계 다섯 칸 중 내 단계 칸에만 class="on"을 붙여. 2050년 계급 피라미드는 두 군데야. 입체 그림(class="py3")의 &lt;g&gt; 다섯 개는 아래층부터 보호 대상, 조수, 평민, 영주, 귀족 순서고, 옆 이름(class="lab")은 위에서부터 귀족, 영주, 평민, 조수, 보호 대상 순서야. 두 군데 모두 내 계급 자리 하나에만 class에 on을 더해(예: class="dom on", class="on"). 좌표와 나머지는 건드리지 마.
 - "오스마니가 누구야?" 칸의 글은 한 글자도 바꾸지 마.
 - 맨 위 --c 자리에는 내 단계 색(위 단계 표의 색)을 넣어.
 - 성명 칸에는 네가 아는 내 이름이나 별명을 써. 모르면 "익명".
@@ -281,14 +281,17 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
 .tl .on b{font-size:24px;font-weight:900;color:var(--ink)}
 .tl .on i{width:32px;height:32px;margin:0 auto 4px;background:var(--c);box-shadow:0 0 0 5px #F4EFE3,0 0 0 7px var(--c)}
 .tl .on span{color:var(--ink);font-weight:900}
-.pyr{display:grid;grid-template-columns:42% 1fr;gap:0 22px}
-.tri{clip-path:polygon(50% 0,100% 100%,0 100%);display:grid;grid-template-rows:repeat(5,1fr);gap:4px;height:250px}
-.tri i{display:block;background:#DDD4C0}
-.tri i.on{background:var(--c)}
-.lab{display:grid;grid-template-rows:repeat(5,1fr);gap:4px;height:250px}
-.lab div{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);font-size:17px;font-weight:700;color:#A39A86}
-.lab div small{font-size:12px;font-weight:600}
-.lab .on{color:var(--ink);font-weight:900;font-size:21px;letter-spacing:-.03em}
+.pyr{display:grid;grid-template-columns:46% 1fr;gap:0 24px;align-items:center}
+.py3{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 8px rgba(23,21,15,.18))}
+.py3 polygon{stroke:#F4EFE3;stroke-width:1.5;stroke-linejoin:round}
+.py3 .a{fill:#EDE6D6}.py3 .l{fill:#D6CDB8}.py3 .r{fill:#BFB59F}
+.py3 .dom .a{fill:#55504A}.py3 .dom .l{fill:#34312B}.py3 .dom .r{fill:#17150F}
+.py3 .on .a{fill:var(--c);filter:brightness(1.12)}.py3 .on .l{fill:var(--c);filter:brightness(.84)}.py3 .on .r{fill:var(--c);filter:brightness(.64)}
+.lab&gt;small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--sub);margin:14px 0 2px}
+.lab&gt;small:first-child{margin-top:0}
+.lab div{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:700;color:#A39A86}
+.lab div i{font-style:normal;font-size:12px;font-weight:600}
+.lab .on{color:var(--ink);font-weight:900;font-size:20px;letter-spacing:-.03em}
 .lab .on::after{content:"나";margin-left:auto;font-size:12px;font-weight:800;color:#fff;background:var(--c);padding:3px 10px;border-radius:20px;letter-spacing:0}
 .job{margin-top:22px;background:var(--ink);color:#F4EFE3;padding:18px 20px;border-radius:4px}
 .job small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:#A39A86;margin-bottom:4px}
@@ -354,15 +357,23 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
     &lt;div&gt;&lt;b&gt;2030&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;🏭&lt;br&gt;공장장&lt;/span&gt;&lt;/div&gt;
     &lt;div&gt;&lt;b&gt;2040&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;🚀&lt;br&gt;총지휘자&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;
-  &lt;div class="h"&gt;&lt;i&gt;03&lt;/i&gt;&lt;b&gt;2050년 미래 예측&lt;/b&gt;&lt;small&gt;이대로 쭉 가면&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="h"&gt;&lt;i&gt;03&lt;/i&gt;&lt;b&gt;2050년 미래 계급 예측&lt;/b&gt;&lt;small&gt;이대로 쭉 가면&lt;/small&gt;&lt;/div&gt;
   &lt;div class="pyr"&gt;
-    &lt;div class="tri"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+    &lt;svg class="py3" viewBox="0 0 320 262" role="img" aria-label="2050년 계급 피라미드. 위 두 층이 지배 계층, 아래 세 층이 피지배 계층"&gt;
+      &lt;g class="sub"&gt;&lt;polygon class="l" points="10,152 160,227 160,257 10,182"/&gt;&lt;polygon class="r" points="310,152 160,227 160,257 310,182"/&gt;&lt;polygon class="a" points="160,77 310,152 160,227 10,152"/&gt;&lt;/g&gt;
+      &lt;g class="sub"&gt;&lt;polygon class="l" points="38,122 160,183 160,213 38,152"/&gt;&lt;polygon class="r" points="282,122 160,183 160,213 282,152"/&gt;&lt;polygon class="a" points="160,61 282,122 160,183 38,122"/&gt;&lt;/g&gt;
+      &lt;g class="sub"&gt;&lt;polygon class="l" points="66,92 160,139 160,169 66,122"/&gt;&lt;polygon class="r" points="254,92 160,139 160,169 254,122"/&gt;&lt;polygon class="a" points="160,45 254,92 160,139 66,92"/&gt;&lt;/g&gt;
+      &lt;g class="dom"&gt;&lt;polygon class="l" points="94,62 160,95 160,125 94,92"/&gt;&lt;polygon class="r" points="226,62 160,95 160,125 226,92"/&gt;&lt;polygon class="a" points="160,29 226,62 160,95 94,62"/&gt;&lt;/g&gt;
+      &lt;g class="dom"&gt;&lt;polygon class="l" points="122,32 160,51 160,81 122,62"/&gt;&lt;polygon class="r" points="198,32 160,51 160,81 198,62"/&gt;&lt;polygon class="a" points="160,13 198,32 160,51 122,32"/&gt;&lt;/g&gt;
+    &lt;/svg&gt;
     &lt;div class="lab"&gt;
-      &lt;div&gt;AI 귀족&lt;small&gt;총지휘자&lt;/small&gt;&lt;/div&gt;
-      &lt;div&gt;AI 영주&lt;small&gt;공장장&lt;/small&gt;&lt;/div&gt;
-      &lt;div&gt;AI 한 대 가진 평민&lt;small&gt;현장 감독&lt;/small&gt;&lt;/div&gt;
-      &lt;div&gt;AI의 조수&lt;small&gt;반복 알바&lt;/small&gt;&lt;/div&gt;
-      &lt;div&gt;AI 보호 대상&lt;small&gt;원시인&lt;/small&gt;&lt;/div&gt;
+      &lt;small&gt;지배 계층&lt;/small&gt;
+      &lt;div&gt;AI 귀족&lt;i&gt;총지휘자&lt;/i&gt;&lt;/div&gt;
+      &lt;div&gt;AI 영주&lt;i&gt;공장장&lt;/i&gt;&lt;/div&gt;
+      &lt;small&gt;피지배 계층&lt;/small&gt;
+      &lt;div&gt;AI 한 대 가진 평민&lt;i&gt;현장 감독&lt;/i&gt;&lt;/div&gt;
+      &lt;div&gt;AI의 조수&lt;i&gt;반복 알바&lt;/i&gt;&lt;/div&gt;
+      &lt;div&gt;AI 보호 대상&lt;i&gt;원시인&lt;/i&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;div class="job"&gt;&lt;small&gt;2050년의 직업&lt;/small&gt;&lt;b&gt;【미래 직업, 18자 안쪽】&lt;/b&gt;&lt;p&gt;【한 줄 예측, 40자 안쪽】&lt;/p&gt;&lt;/div&gt;
