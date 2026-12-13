@@ -65,6 +65,21 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
 .tl .on i{width:32px;height:32px;margin:0 auto 4px;background:var(--c);box-shadow:0 0 0 5px #F4EFE3,0 0 0 7px var(--c)}
 .tl .on span{color:var(--ink);font-weight:900}
 .pyr{display:grid;grid-template-columns:46% 1fr;gap:0 24px;align-items:center}
+.tl div{z-index:1}
+.tl::after{content:"";position:absolute;left:10%;top:43px;height:5px;border-radius:3px;width:var(--to,0%);background:linear-gradient(90deg,var(--c),#FFE7A0,var(--c)) 0 0/200% 100%;animation:tlg 1.8s ease-out both,tls 2.2s linear infinite}
+.tl.at1{--to:0%}.tl.at2{--to:20%}.tl.at3{--to:40%}.tl.at4{--to:60%}.tl.at5{--to:80%}
+@keyframes tlg{from{width:0}}
+@keyframes tls{to{background-position:-200% 0}}
+.tl div:has(~ .on) i{background:var(--ink)}
+.tl .on i{animation:tlp 1.8s ease-out infinite}
+@keyframes tlp{from{box-shadow:0 0 0 5px #F4EFE3,0 0 0 7px var(--c),0 0 0 8px var(--c)}to{box-shadow:0 0 0 5px #F4EFE3,0 0 0 7px var(--c),0 0 0 24px transparent}}
+.tl .on b{background:linear-gradient(100deg,var(--ink) 42%,var(--c) 50%,var(--ink) 58%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tlt 2.8s linear infinite}
+@keyframes tlt{from{background-position:130% 0}to{background-position:-130% 0}}
+.tl span em{display:block;font-style:normal;font-size:11px;font-weight:800;color:#A39A86;margin-top:3px}
+.tl .on span em{display:table;margin:5px auto 0;color:#fff;background:var(--c);border-radius:20px;padding:1px 9px}
+.sc .r em.tp{background:var(--ink);margin-left:1cqw}
+.foot a{text-decoration:none}
+@media (prefers-reduced-motion:reduce){.tl::after,.tl .on i,.tl .on b{animation:none}}
 .pm{position:relative;height:34cqw;perspective:110cqw;--g1:#F6D365;--g2:#DCA61E;--s3:#E7DFCC;--s4:#D9D0BB;--s5:#CABFA8}
 .pm.me3{--s3:var(--c)}.pm.me4{--s4:var(--c)}.pm.me5{--s5:var(--c)}
 .pm::after{content:"";position:absolute;left:50%;bottom:1.5cqw;width:38cqw;height:6cqw;margin-left:-19cqw;background:radial-gradient(closest-side,rgba(23,21,15,.3),transparent)}
@@ -134,7 +149,7 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
     <div class="type">문어발 공장장</div>
     <div class="words">시스템이 함 · 내가 쥠 · 자동 검사 · 판 넓힘</div>
   </div>
-  <div class="sc"><span class="n">79</span><div class="r"><small>100점 만점</small><b>남들보다 4년 앞서 사는 중</b><em>성장 보너스 +3</em></div></div>
+  <div class="sc"><span class="n">79</span><div class="r"><small>100점 만점</small><b>남들보다 4년 앞서 사는 중</b><em>성장 보너스 +3</em><em class="tp">상위 7%</em></div></div>
   <div class="mb">
     <span>자동화</span><span class="t"><i style="width:90%"></i></span><span class="v">90</span>
     <span>주도권</span><span class="t"><i style="width:90%"></i></span><span class="v">90</span>
@@ -152,14 +167,14 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
   <div class="ax"><div class="l"><span class="k">검증<small>맞는지 확인하는 장치가 있나</small></span><span class="n"><b>55</b>자동 검사</span></div><div class="t"><i style="width:55%"></i></div></div>
   <div class="ax"><div class="l"><span class="k">확장<small>본업 밖으로 판을 넓히고 있나</small></span><span class="n"><b>70</b>판 넓힘</span></div><div class="t"><i style="width:70%"></i></div></div>
 
-  <div class="h"><i>02</i><b>AI 시계 판정</b><small>올해는 2026년</small></div>
-  <div class="now"><b>2030년</b>남들보다 4년 앞서 사는 중</div>
-  <div class="tl">
-    <div><b>2000</b><i></i><span>🦴<br>원시인</span></div>
-    <div><b>2012</b><i></i><span>🔁<br>반복 알바</span></div>
-    <div><b>2024</b><i></i><span>👷<br>현장 감독</span></div>
-    <div class="on"><b>2030</b><i></i><span>🏭<br>공장장</span></div>
-    <div><b>2040</b><i></i><span>🚀<br>총지휘자</span></div>
+  <div class="h"><i>02</i><b>AI 시계 판정</b><small>올해는 2026년 · 상위 %는 재미로 잡은 추정</small></div>
+  <div class="now"><b>2030년</b>남들보다 4년 앞서 사는 중 · 상위 7%</div>
+  <div class="tl at4">
+    <div><b>2000</b><i></i><span>🦴<br>원시인<em>하위 30%</em></span></div>
+    <div><b>2012</b><i></i><span>🔁<br>반복 알바<em>상위 70%</em></span></div>
+    <div><b>2024</b><i></i><span>👷<br>현장 감독<em>상위 30%</em></span></div>
+    <div class="on"><b>2030</b><i></i><span>🏭<br>공장장<em>상위 7%</em></span></div>
+    <div><b>2040</b><i></i><span>🚀<br>총지휘자<em>상위 1%</em></span></div>
   </div>
 
   <div class="h"><i>03</i><b>2050년 미래 계급 예측</b><small>이대로 쭉 가면</small></div>
@@ -205,7 +220,7 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
   <div class="who2">애디 오스마니. 구글에서 14년 넘게 크롬을 만들었고, 2026년 9월부터는 앤트로픽에서 클로드 코드를 만드는 개발자야. 개발자들이 찾아 읽는 책과 글을 여럿 썼어.<small>이 진단은 그 사람이 쓴 글 두 편에서 틀을 따온 비공식 놀이야. 본인이 만들거나 확인한 건 아니야.</small></div>
 
   <div class="fb"><b>이 진단, 고칠 데 있어?</b>점수가 이상하거나 화면이 깨지면 알려 줘. 다음 판에 고칠게.<span><a href="https://ig.me/m/now.trending.kr" target="_blank" rel="noopener">인스타 디엠 보내기</a><a href="https://www.instagram.com/now.trending.kr/" target="_blank" rel="noopener">진단 게시물에 댓글 달기</a></span><small>디엠 첫 줄에 "진단"이라고 쓰고, 어떤 AI를 썼는지 같이 적어 주면 빨리 고쳐.</small></div>
-  <div class="foot"><span>재미로 보는 비공식 진단 · 애디 오스마니의 글에서 틀을 따옴</span><b>인스타 @now.trending.kr</b></div>
+  <div class="foot"><span>재미로 보는 비공식 진단 · 애디 오스마니의 글에서 틀을 따옴</span><a href="https://www.instagram.com/now.trending.kr/" target="_blank" rel="noopener"><b>인스타 @now.trending.kr →</b></a></div>
 </div>
 </div>
 <script>(function(){var b=document.getElementById('shbt'),p=document.getElementById('shtx');if(!b||!p)return;b.addEventListener('click',function(){var t=p.textContent;function ok(){b.textContent='복사됐어. 붙여 넣어 봐'}function no(){var r=document.createRange();r.selectNodeContents(p);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var d=false;try{d=document.execCommand('copy')}catch(e){}if(d){ok()}else{b.textContent='글을 길게 눌러 복사해 줘'}}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,no)}else{no()}})})();</script>
