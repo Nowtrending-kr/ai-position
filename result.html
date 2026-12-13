@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오스마니 표 AI 내 위치 진단서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#17150F;word-break:keep-all;line-height:1.4;-webkit-font-smoothing:antialiased}
+.p{max-width:720px;margin:0 auto;background:#F4EFE3;container-type:inline-size;--c:#E2711D;--ink:#17150F;--sub:#7A7262;--line:#D8CFBB}
+.card{aspect-ratio:9/16;padding:6.5cqw 7cqw 5.5cqw;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.6cqw;background:radial-gradient(circle at 1.6cqw 1.6cqw,#2B2823 1.1cqw,transparent 1.15cqw) 0 0/3.2cqw 3.2cqw}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:2.9cqw;font-weight:700;letter-spacing:.08em;color:var(--sub);border-bottom:.9cqw solid var(--ink);padding-bottom:2cqw}
+.top b{color:var(--ink)}
+.ttl{font-size:10.4cqw;font-weight:900;letter-spacing:-.045em;line-height:1.05;margin-top:3cqw}
+.info{display:flex;border-top:.25cqw solid var(--ink);border-bottom:.25cqw solid var(--ink);font-size:3.5cqw;font-weight:800}
+.info div{flex:1;padding:1.5cqw 0 1.5cqw 2.4cqw;border-left:.25cqw solid var(--line)}
+.info div:first-child{border-left:0;padding-left:0}
+.info small{display:block;font-size:2.5cqw;font-weight:600;color:var(--sub);letter-spacing:.06em;margin-bottom:.3cqw}
+.verd{display:flex;justify-content:space-between;align-items:center}
+.lvl{font-size:3.4cqw;font-weight:800;color:var(--sub);letter-spacing:.04em}
+.lvl b{display:block;font-size:6cqw;font-weight:900;color:var(--c);letter-spacing:-.03em;margin-top:.4cqw}
+.stamp{width:24cqw;height:24cqw;border-radius:50%;border:.9cqw solid #C2281C;outline:.35cqw solid #C2281C;outline-offset:.9cqw;color:#C2281C;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-11deg);margin:1cqw 2.4cqw 0 0;font-weight:900;line-height:1.1;mix-blend-mode:multiply;opacity:.9}
+.stamp b{font-size:5.5cqw;letter-spacing:-.03em}
+.stamp span{font-size:3.3cqw;letter-spacing:.5cqw;margin-top:.6cqw;border-top:.35cqw solid #C2281C;padding-top:.8cqw}
+.type{font-size:12.6cqw;margin-top:1cqw;font-weight:900;letter-spacing:-.055em;line-height:1.02}
+.words{font-size:3.3cqw;font-weight:700;color:var(--sub);margin-top:2cqw}
+.sc{display:flex;align-items:flex-end;gap:4cqw}
+.sc .n{font-size:17cqw;font-weight:900;letter-spacing:-.06em;line-height:.8}
+.sc .r{padding-bottom:.4cqw}
+.sc .r small{display:block;font-size:3cqw;font-weight:700;color:var(--sub)}
+.sc .r b{display:block;font-size:4.6cqw;font-weight:900;letter-spacing:-.03em;margin:.6cqw 0 1cqw}
+.sc .r em{font-style:normal;font-size:2.8cqw;font-weight:800;color:#fff;background:var(--c);padding:.6cqw 2cqw;border-radius:5cqw}
+.mb{display:grid;grid-template-columns:auto 1fr auto;gap:1.5cqw 3cqw;align-items:center;font-size:3.6cqw;font-weight:800}
+.mb .t,.ax .t{position:relative;background:#E2DACA;border-radius:9px;overflow:hidden}
+.mb .t{height:2.2cqw}
+.mb .t i,.ax .t i{display:block;height:100%;background:var(--ink);border-radius:9px}
+.mb .t i.lo,.ax .t i.lo{background:#B3A994}
+.mb .v{text-align:right;font-size:4.2cqw;font-weight:900;min-width:6cqw}
+.say{margin-top:1.4cqw;position:relative;padding-left:7.5cqw;font-size:4.4cqw;font-weight:900;letter-spacing:-.035em;line-height:1.3}
+.say::before{content:"“";position:absolute;left:-.6cqw;top:-3.2cqw;font-size:15cqw;line-height:1;color:var(--c);font-family:Georgia,serif}
+.cta{display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw;border-top:.25cqw solid var(--ink);padding-top:2.4cqw;margin-bottom:1.6cqw}
+.cta .bar{flex:none;width:24cqw;height:7cqw;background:repeating-linear-gradient(90deg,var(--ink) 0 .5cqw,transparent .5cqw 1.1cqw,var(--ink) 1.1cqw 1.4cqw,transparent 1.4cqw 2.5cqw,var(--ink) 2.5cqw 3.4cqw,transparent 3.4cqw 4cqw)}
+.cta p{font-size:2.9cqw;font-weight:600;color:var(--sub);text-align:right;line-height:1.45}
+.cta p b{display:block;font-size:4cqw;font-weight:900;color:var(--ink);letter-spacing:-.03em}
+.dt{padding:14px 34px 40px}
+.h{display:flex;align-items:baseline;gap:12px;margin:46px 0 18px;padding-bottom:12px;border-bottom:3px solid var(--ink)}
+.h i{font-style:normal;font-size:14px;font-weight:800;color:var(--c);letter-spacing:.08em}
+.h b{font-size:27px;font-weight:900;letter-spacing:-.04em}
+.h small{margin-left:auto;font-size:13px;font-weight:600;color:var(--sub);text-align:right}
+.ax{padding:16px 0;border-bottom:1px solid var(--line)}
+.ax .l{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:10px}
+.ax .k{font-size:21px;font-weight:900;letter-spacing:-.03em}
+.ax .k small{display:block;font-size:14px;font-weight:500;color:var(--sub);letter-spacing:0;margin-top:2px}
+.ax .n{text-align:right;font-size:13px;font-weight:800;color:var(--sub);white-space:nowrap}
+.ax .n b{display:block;font-size:38px;font-weight:900;color:var(--ink);letter-spacing:-.05em;line-height:.95}
+.ax .t{height:10px}
+.ax .t::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#F4EFE3}
+.now{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.now b{font-size:54px;font-weight:900;letter-spacing:-.05em;color:var(--c);margin-right:12px;line-height:1}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);position:relative;margin-top:26px}
+.tl::before{content:"";position:absolute;left:10%;right:10%;top:44px;height:3px;background:var(--ink)}
+.tl div{text-align:center;position:relative}
+.tl b{display:block;height:30px;font-size:16px;font-weight:800;color:#A39A86;line-height:30px}
+.tl i{display:block;width:20px;height:20px;border-radius:50%;background:#F4EFE3;border:3px solid var(--ink);margin:6px auto 10px}
+.tl span{display:block;font-size:13px;font-weight:700;color:var(--sub);line-height:1.35}
+.tl .on b{font-size:24px;font-weight:900;color:var(--ink)}
+.tl .on i{width:32px;height:32px;margin:0 auto 4px;background:var(--c);box-shadow:0 0 0 5px #F4EFE3,0 0 0 7px var(--c)}
+.tl .on span{color:var(--ink);font-weight:900}
+.pyr{display:grid;grid-template-columns:46% 1fr;gap:0 24px;align-items:center}
+.pm{position:relative;height:34cqw;perspective:110cqw;--g1:#F6D365;--g2:#DCA61E;--s3:#E7DFCC;--s4:#D9D0BB;--s5:#CABFA8}
+.pm.me3{--s3:var(--c)}.pm.me4{--s4:var(--c)}.pm.me5{--s5:var(--c)}
+.pm::after{content:"";position:absolute;left:50%;bottom:1.5cqw;width:38cqw;height:6cqw;margin-left:-19cqw;background:radial-gradient(closest-side,rgba(23,21,15,.3),transparent)}
+.pm .tag{position:absolute;left:0;font-size:12px;font-weight:800;color:#fff;background:var(--ink);padding:3px 10px;border-radius:20px;transform:translateY(-50%)}
+.pm .tag::after{content:"";position:absolute;left:100%;top:50%;width:16cqw;border-top:2px dashed var(--ink)}
+.pm.me1 .tag{top:20.7%}.pm.me2 .tag{top:34.4%}.pm.me3 .tag{top:48.1%}.pm.me4 .tag{top:61.8%}.pm.me5 .tag{top:75.5%}
+.pm .spin{position:absolute;z-index:1;left:50%;bottom:6cqw;width:28cqw;height:27.6cqw;margin-left:-14cqw;transform-style:preserve-3d;animation:pmr 16s linear infinite}
+@keyframes pmr{from{transform:rotateX(-12deg) rotateY(35deg)}to{transform:rotateX(-12deg) rotateY(395deg)}}
+.pm .spin i{position:absolute;inset:0;transform-origin:50% 100%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(var(--g1) 0 19.3%,#F4EFE3 19.3% 20%,var(--g2) 20% 39.3%,#F4EFE3 39.3% 40%,var(--s3) 40% 59.3%,#F4EFE3 59.3% 60%,var(--s4) 60% 79.3%,#F4EFE3 79.3% 80%,var(--s5) 80%)}
+.pm .spin i:nth-child(1){transform:rotateY(0deg) translateZ(14cqw) rotateX(30.47deg)}
+.pm .spin i:nth-child(2){transform:rotateY(90deg) translateZ(14cqw) rotateX(30.47deg);filter:brightness(.8)}
+.pm .spin i:nth-child(3){transform:rotateY(180deg) translateZ(14cqw) rotateX(30.47deg);filter:brightness(.64)}
+.pm .spin i:nth-child(4){transform:rotateY(270deg) translateZ(14cqw) rotateX(30.47deg);filter:brightness(.9)}
+@media (prefers-reduced-motion:reduce){.pm .spin{animation:none;transform:rotateX(-12deg) rotateY(35deg)}}
+.lab>small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--sub);margin:14px 0 2px}
+.lab>small:first-child{margin-top:0}
+.lab div{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:700;color:#A39A86}
+.lab div i{font-style:normal;font-size:12px;font-weight:600}
+.lab .on{color:var(--ink);font-weight:900;font-size:20px;letter-spacing:-.03em}
+.lab .on::after{content:"나";margin-left:auto;font-size:12px;font-weight:800;color:#fff;background:var(--c);padding:3px 10px;border-radius:20px;letter-spacing:0}
+.job{margin-top:22px;background:var(--ink);color:#F4EFE3;padding:18px 20px;border-radius:4px}
+.job small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:#A39A86;margin-bottom:4px}
+.job b{font-size:23px;font-weight:900;letter-spacing:-.035em}
+.job p{font-size:15px;color:#D8CFBB;margin-top:8px;line-height:1.5}
+.dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.dl small{flex:none;font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.04em}
+.dl b{font-size:18px;font-weight:800;letter-spacing:-.025em;text-align:right}
+.pp{position:relative;padding:6px 0 20px 46px;font-size:22px;font-weight:900;letter-spacing:-.035em;line-height:1.35}
+.pp::before{content:"“";position:absolute;left:0;top:-12px;font-size:74px;line-height:1;color:var(--c);font-family:Georgia,serif}
+.next details{border-bottom:1px solid var(--line)}
+.next summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 0;font-size:19px;font-weight:900;letter-spacing:-.03em}
+.next summary::-webkit-details-marker{display:none}
+.next summary b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#F4EFE3;font-size:15px;display:flex;align-items:center;justify-content:center}
+.next summary::after{content:"+";margin-left:auto;font-size:26px;font-weight:400;color:var(--sub);line-height:1}
+.next details[open] summary::after{content:"−"}
+.next .bd{padding:0 0 18px 46px}
+.next .bd p{display:flex;gap:12px;font-size:15px;color:#3D3930;margin-bottom:7px;line-height:1.5}
+.next .bd p u{flex:none;width:86px;text-decoration:none;font-size:12px;font-weight:800;color:var(--sub);letter-spacing:.04em;padding-top:2px}
+.next .bd em{display:inline-block;font-style:normal;font-size:13px;font-weight:800;color:#fff;background:var(--c);padding:3px 12px;border-radius:20px;margin:4px 0 0 98px}
+.who2{background:#EBE4D3;padding:18px 20px;border-radius:4px;font-size:15px;line-height:1.6}
+.who2 small{display:block;font-size:13px;color:var(--sub);margin-top:8px}
+.foot{font-size:12px;color:var(--sub);margin-top:34px;padding-top:14px;border-top:3px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.foot b{color:var(--ink);font-size:15px;font-weight:900}
+.sh{background:var(--ink);color:#F4EFE3;border-radius:4px;padding:18px 20px;margin-top:20px}
+.sh b{font-size:19px;font-weight:900;letter-spacing:-.03em}
+.sh p{font-size:15px;line-height:1.5;color:#D8CFBB;margin:8px 0 12px;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.sh button{font-family:inherit;font-size:15px;font-weight:900;color:#fff;background:var(--c);border:0;border-radius:20px;padding:9px 18px;cursor:pointer}
+.sh small{display:block;font-size:12px;color:#A39A86;margin-top:10px}
+.fb{margin-top:24px;border:2px solid var(--ink);border-radius:4px;padding:16px 18px;font-size:15px;line-height:1.55}
+.fb b{display:block;font-size:18px;font-weight:900;letter-spacing:-.03em;margin-bottom:4px}
+.fb span{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fb a{font-size:14px;font-weight:800;color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:6px 14px;text-decoration:none}
+.fb small{display:block;font-size:12px;color:var(--sub);margin-top:10px}
+</style></head><body>
+<div class="p" style="--c:#E2711D">
+<div class="card">
+  <div>
+    <div class="top"><span><b>오스마니 표</b> · 비공식 진단</span><span>발급 20261213-79</span></div>
+    <div class="ttl">AI 내 위치 진단서</div>
+  </div>
+  <div class="info"><div><small>성명</small>유행탐지기 님</div><div><small>담당 AI</small>Claude</div><div><small>진단일</small>2026.12.13</div></div>
+  <div>
+    <div class="verd">
+      <div class="lvl">판정<b>4단계 공장장 🏭</b></div>
+      <div class="stamp"><b>2030년</b><span>판정</span></div>
+    </div>
+    <div class="type">문어발 공장장</div>
+    <div class="words">시스템이 함 · 내가 쥠 · 자동 검사 · 판 넓힘</div>
+  </div>
+  <div class="sc"><span class="n">79</span><div class="r"><small>100점 만점</small><b>남들보다 4년 앞서 사는 중</b><em>성장 보너스 +3</em></div></div>
+  <div class="mb">
+    <span>자동화</span><span class="t"><i style="width:90%"></i></span><span class="v">90</span>
+    <span>주도권</span><span class="t"><i style="width:90%"></i></span><span class="v">90</span>
+    <span>검증</span><span class="t"><i style="width:55%"></i></span><span class="v">55</span>
+    <span>확장</span><span class="t"><i style="width:70%"></i></span><span class="v">70</span>
+  </div>
+  <div class="say">직원은 100명처럼 부리는데, 검수는 사장 혼자 밤새 하는 회사.</div>
+  <div class="cta"><span class="bar"></span><p><b>너는 몇 년도에 살아?</b>인스타 @now.trending.kr 프로필 링크 · 태그하면 스토리에 소개</p></div>
+</div>
+<div class="dt">
+  <div class="sh"><b>친구한테 자랑하기</b><p id="shtx">나 AI 진단 해 봤는데 2030년에 살고 있대. 문어발 공장장 79점. 너는 몇 년도야? https://nowtrending-kr.github.io/ai-position/</p><button type="button" id="shbt">이 글 복사하기</button><small>첫 화면을 캡처해서 스토리에 올리고 @now.trending.kr 태그하면 소개해 줄게.</small></div>
+  <div class="h" style="margin-top:20px"><i>01</i><b>항목별 소견</b><small>막대가 길수록 앞서 나가는 쪽</small></div>
+  <div class="ax"><div class="l"><span class="k">자동화<small>일을 손으로 하나, 시스템으로 돌리나</small></span><span class="n"><b>90</b>시스템이 함</span></div><div class="t"><i style="width:90%"></i></div></div>
+  <div class="ax"><div class="l"><span class="k">주도권<small>방향과 마지막 결정을 누가 쥐나</small></span><span class="n"><b>90</b>내가 쥠</span></div><div class="t"><i style="width:90%"></i></div></div>
+  <div class="ax"><div class="l"><span class="k">검증<small>맞는지 확인하는 장치가 있나</small></span><span class="n"><b>55</b>자동 검사</span></div><div class="t"><i style="width:55%"></i></div></div>
+  <div class="ax"><div class="l"><span class="k">확장<small>본업 밖으로 판을 넓히고 있나</small></span><span class="n"><b>70</b>판 넓힘</span></div><div class="t"><i style="width:70%"></i></div></div>
+
+  <div class="h"><i>02</i><b>AI 시계 판정</b><small>올해는 2026년</small></div>
+  <div class="now"><b>2030년</b>남들보다 4년 앞서 사는 중</div>
+  <div class="tl">
+    <div><b>2000</b><i></i><span>🦴<br>원시인</span></div>
+    <div><b>2012</b><i></i><span>🔁<br>반복 알바</span></div>
+    <div><b>2024</b><i></i><span>👷<br>현장 감독</span></div>
+    <div class="on"><b>2030</b><i></i><span>🏭<br>공장장</span></div>
+    <div><b>2040</b><i></i><span>🚀<br>총지휘자</span></div>
+  </div>
+
+  <div class="h"><i>03</i><b>2050년 미래 계급 예측</b><small>이대로 쭉 가면</small></div>
+  <div class="pyr">
+    <div class="pm me2" role="img" aria-label="2050년 계급 피라미드. 금색인 위 두 층이 지배 계층, 아래 세 층이 피지배 계층">
+      <span class="tag">나</span>
+      <div class="spin"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="lab">
+      <small>지배 계층</small>
+      <div>AI 귀족<i>총지휘자</i></div>
+      <div class="on">AI 영주<i>공장장</i></div>
+      <small>피지배 계층</small>
+      <div>AI 한 대 가진 평민<i>현장 감독</i></div>
+      <div>AI의 조수<i>반복 알바</i></div>
+      <div>AI 보호 대상<i>원시인</i></div>
+    </div>
+  </div>
+  <div class="job"><small>2050년의 직업</small><b>AI 직원만 둔 1인 그룹 회장</b><p>직원은 전부 AI. 근데 검수는 그때도 본인이 하고 있을 듯.</p></div>
+
+  <div class="h"><i>04</i><b>특이 사항</b><small>재미로 보는 내 스탯</small></div>
+  <div class="dl">
+    <div><small>필살기</small><b>남이 놓친 디테일 잡기</b></div>
+    <div><small>약점</small><b>숫자 보기도 전에 새 판 벌이기</b></div>
+    <div><small>말버릇</small><b>"다 빼줘" "너무 짜침"</b></div>
+    <div><small>닮은꼴</small><b>현장 여섯 곳 도는 소장님</b></div>
+    <div><small>찰떡 유형</small><b>꼼꼼한 정비사</b></div>
+    <div><small>상극 유형</small><b>방임 사장</b></div>
+  </div>
+
+  <div class="h"><i>05</i><b>팩폭 소견</b><small>듣기 싫어도 약이 되는 말</small></div>
+  <div class="pp">직원은 100명처럼 부리는데, 검수는 사장 혼자 밤새 하는 회사.</div>
+  <div class="pp">계정 여섯에 사이트, 게임, 봇, 자동화 시스템까지. 근데 몸은 하나.</div>
+
+  <div class="h"><i>06</i><b>처방전</b><small>2040년까지 2점 남음</small></div>
+  <div class="next">
+    <details open><summary><b>1</b>계정 하나만 골라서 2주 밀어 보기</summary><div class="bd"><p><u>왜</u>판은 많이 벌였는데 석 달 넘게 버틴 게 아직 없어.</p><p><u>어떻게</u>오늘 계정 하나를 정하고, 나머지는 2주 동안 예약 게시만 걸어 둬.</p><p><u>다 됐다는 표시</u>2주 뒤 그 계정 조회수를 전과 나란히 적어 봤다.</p><em>확장 +5</em></div></details>
+    <details><summary><b>2</b>눈으로 하던 검수, 자동 검사한테 넘기기</summary><div class="bd"><p><u>왜</u>영상마다 프레임을 직접 넘겨 보느라 네 시간이 거기서 샌다.</p><p><u>어떻게</u>자주 잡는 흠 다섯 가지를 적어서, 올리기 전에 AI가 먼저 걸러 내게 해.</p><p><u>다 됐다는 표시</u>흠 있는 컷이 내 눈에 오기 전에 걸러졌다.</p><em>검증 +10</em></div></details>
+    <details><summary><b>3</b>일요일엔 숫자 보고 다음 주 주제 정하기</summary><div class="bd"><p><u>왜</u>판을 넓혀도 숫자를 안 보면 돈으로 안 이어진다.</p><p><u>어떻게</u>일요일 저녁 10분, 지난주 조회수 위 세 개와 아래 세 개만 봐.</p><p><u>다 됐다는 표시</u>다음 주 주제를 위 세 개와 닮은 걸로 골랐다.</p><em>확장 +5</em></div></details>
+  </div>
+
+  <div class="h"><i>07</i><b>오스마니가 누구야?</b><small>이 진단의 틀을 따온 사람</small></div>
+  <div class="who2">애디 오스마니. 구글에서 14년 넘게 크롬을 만들었고, 2026년 9월부터는 앤트로픽에서 클로드 코드를 만드는 개발자야. 개발자들이 찾아 읽는 책과 글을 여럿 썼어.<small>이 진단은 그 사람이 쓴 글 두 편에서 틀을 따온 비공식 놀이야. 본인이 만들거나 확인한 건 아니야.</small></div>
+
+  <div class="fb"><b>이 진단, 고칠 데 있어?</b>점수가 이상하거나 화면이 깨지면 알려 줘. 다음 판에 고칠게.<span><a href="https://ig.me/m/now.trending.kr" target="_blank" rel="noopener">인스타 디엠 보내기</a><a href="https://www.instagram.com/now.trending.kr/" target="_blank" rel="noopener">진단 게시물에 댓글 달기</a></span><small>디엠 첫 줄에 "진단"이라고 쓰고, 어떤 AI를 썼는지 같이 적어 주면 빨리 고쳐.</small></div>
+  <div class="foot"><span>재미로 보는 비공식 진단 · 애디 오스마니의 글에서 틀을 따옴</span><b>인스타 @now.trending.kr</b></div>
+</div>
+</div>
+<script>(function(){var b=document.getElementById('shbt'),p=document.getElementById('shtx');if(!b||!p)return;b.addEventListener('click',function(){var t=p.textContent;function ok(){b.textContent='복사됐어. 붙여 넣어 봐'}function no(){var r=document.createRange();r.selectNodeContents(p);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var d=false;try{d=document.execCommand('copy')}catch(e){}if(d){ok()}else{b.textContent='글을 길게 눌러 복사해 줘'}}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,no)}else{no()}})})();</script>
+</body></html>
