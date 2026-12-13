@@ -10,7 +10,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#17150F;--sub:#7A7262;--line:#D8CFBB;--c:#E2711D;--red:#C2281C;--paper:#F4EFE3}
@@ -63,6 +63,11 @@ ol li>div{flex:1;padding-top:2px}
 .f{font-size:13px;color:var(--sub);margin-top:36px;padding-top:14px;border-top:3px solid var(--ink);line-height:1.6}
 textarea{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+.shr{display:block;width:100%;margin-top:14px;border:2px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);font-family:inherit;font-size:17px;font-weight:900;letter-spacing:-.03em;padding:14px 18px;cursor:pointer;text-align:left}
+.fbk{font-size:15px;line-height:1.6}
+.fbk span{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fbk a{font-size:14px;font-weight:800;color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:7px 14px;text-decoration:none}
+.fbk small{display:block;font-size:13px;color:var(--sub);margin-top:10px}
 </style></head><body>
 <div class="w">
   <div class="top"><span><b>오스마니 표</b> · 비공식 진단</span><span>3분 · 질문 없음</span></div>
@@ -81,6 +86,7 @@ textarea{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 
   <button class="btn" id="copy" type="button">진단 글 복사하기</button>
   <p class="ok" id="ok" role="status"></p>
+  <button class="shr" id="share" type="button">친구한테 이 진단 보내기</button>
 
   <div class="h"><i>01</i><b>하는 법</b></div>
   <ol>
@@ -99,10 +105,13 @@ textarea{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 
   <div class="h"><i>02</i><b>이렇게 나와</b></div>
   <div class="shot"><img src="card.png?v=babaae99" alt="진단서 첫 화면 예시. 문어발 공장장, 79점, 2030년 판정 도장, 눈금 네 개 막대, 팩폭 한 줄이 담겨 있다."></div>
-  <details class="more"><summary>아래쪽까지 전부 보기</summary><img src="sample.png?v=4f0d09be" loading="lazy" alt="진단서 전체 예시. 항목별 소견, AI 시계, 2050년 계급 피라미드, 특이 사항, 팩폭, 처방전이 이어진다."></details>
+  <details class="more"><summary>아래쪽까지 전부 보기</summary><img src="sample.png?v=995db4be" loading="lazy" alt="진단서 전체 예시. 항목별 소견, AI 시계, 2050년 계급 피라미드, 특이 사항, 팩폭, 처방전이 이어진다."></details>
 
   <div class="h"><i>03</i><b>만든 곳</b></div>
   <a class="ig" href="https://www.instagram.com/now.trending.kr/" target="_blank" rel="noopener"><div><b>핫이슈 1분 정리 · 유행탐지기</b><span>인스타 @now.trending.kr 팔로우하기</span></div></a>
+
+  <div class="h"><i>04</i><b>고칠 데 있어?</b></div>
+  <div class="fbk">점수가 이상하게 나오거나 화면이 깨지면 알려 줘. 다음 판에 고칠게.<span><a href="https://ig.me/m/now.trending.kr" target="_blank" rel="noopener">인스타 디엠 보내기</a><a href="https://www.instagram.com/now.trending.kr/" target="_blank" rel="noopener">진단 게시물에 댓글 달기</a></span><small>디엠 첫 줄에 "진단"이라고 쓰고, 어떤 AI를 썼는지 같이 적어 주면 빨리 고쳐.</small></div>
 
   <p class="f">오스마니가 누구냐면, 구글에서 14년 넘게 크롬을 만들었고 2026년 9월부터 앤트로픽에서 Claude Code를 만드는 개발자 애디 오스마니야. 이건 그 사람 글 두 편에서 틀을 따온 비공식 진단이고, 본인이 만들거나 확인한 건 아니야.</p>
 </div>
@@ -206,18 +215,20 @@ textarea{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 [내보내는 방법]
 결과는 진단서 모양의 긴 포스터 하나로만 보여 줘. 맨 위 첫 화면은 캡처해서 인스타 스토리에 올리는 카드야. 아래 HTML 틀에서 【 】 부분만 내 결과로 바꿔서 미리보기(아티팩트나 캔버스)로 띄워. 틀의 모양, 색, 크기는 건드리지 마.
 - 막대 길이(width)는 눈금 점수 그대로. 50 미만인 막대에는 class="lo"를 붙여.
-- 단계 다섯 칸 중 내 단계 칸에만 class="on"을 붙여. 2050년 계급 피라미드는 두 군데야. 입체 그림(class="py3")의 &lt;g&gt; 다섯 개는 아래층부터 보호 대상, 조수, 평민, 영주, 귀족 순서고, 옆 이름(class="lab")은 위에서부터 귀족, 영주, 평민, 조수, 보호 대상 순서야. 두 군데 모두 내 계급 자리 하나에만 class에 on을 더해(예: class="dom on", class="on"). 좌표와 나머지는 건드리지 마.
+- 단계 다섯 칸 중 내 단계 칸에만 class="on"을 붙여. 2050년 계급 피라미드는 두 군데야. 도는 피라미드(class="pm")에는 내 계급 번호를 붙여: 귀족 me1, 영주 me2, 평민 me3, 조수 me4, 보호 대상 me5. 옆 이름(class="lab")에서는 내 계급 줄 하나에만 class="on"을 붙여. 피라미드의 나머지 코드는 건드리지 마.
 - "오스마니가 누구야?" 칸의 글은 한 글자도 바꾸지 마.
 - 맨 위 --c 자리에는 내 단계 색(위 단계 표의 색)을 넣어.
 - 성명 칸에는 네가 아는 내 이름이나 별명을 써. 모르면 "익명".
 - 발급 번호는 진단 날짜 여덟 자리-종합 점수야. 예: 20261213-79
 - 첫 화면 카드는 글자 수를 지켜서 넘치지 않게 해.
 - 미리보기를 못 띄우면 같은 순서로 글자 포스터를 만들어. 막대는 ████░░░░░░ 처럼 한 칸에 10점.
+- "친구한테 자랑하기" 칸의 한 줄도 내 결과로 채워. 그 줄 끝의 링크 주소와 맨 아래 "고칠 데 있어?" 칸은 한 글자도 바꾸지 마. 주소에 든 영어는 그대로 둬.
+- 세부 채점표 아래에 그 자랑 한 줄을 글로 한 번 더 적어 줘. 미리보기가 안 뜨는 사람도 복사해서 보낼 수 있게.
 - 포스터 아래에 "세부 채점표"를 표로 붙여 줘. 20개 항목마다 점수와 근거 한 줄씩(눈금, 항목, 점수, 근거), 마지막 줄에 성장 보너스와 근거. 그 밖의 설명은 세 줄 안으로.
 
 &lt;!DOCTYPE html&gt;
 &lt;html lang="ko"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;오스마니 표 AI 내 위치 진단서&lt;/title&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"&gt;
 &lt;style&gt;
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#17150F;word-break:keep-all;line-height:1.4;-webkit-font-smoothing:antialiased}
@@ -282,11 +293,20 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
 .tl .on i{width:32px;height:32px;margin:0 auto 4px;background:var(--c);box-shadow:0 0 0 5px #F4EFE3,0 0 0 7px var(--c)}
 .tl .on span{color:var(--ink);font-weight:900}
 .pyr{display:grid;grid-template-columns:46% 1fr;gap:0 24px;align-items:center}
-.py3{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 8px rgba(23,21,15,.18))}
-.py3 polygon{stroke:#F4EFE3;stroke-width:1.5;stroke-linejoin:round}
-.py3 .a{fill:#EDE6D6}.py3 .l{fill:#D6CDB8}.py3 .r{fill:#BFB59F}
-.py3 .dom .a{fill:#55504A}.py3 .dom .l{fill:#34312B}.py3 .dom .r{fill:#17150F}
-.py3 .on .a{fill:var(--c);filter:brightness(1.12)}.py3 .on .l{fill:var(--c);filter:brightness(.84)}.py3 .on .r{fill:var(--c);filter:brightness(.64)}
+.pm{position:relative;height:34cqw;perspective:110cqw;--g1:#F6D365;--g2:#DCA61E;--s3:#E7DFCC;--s4:#D9D0BB;--s5:#CABFA8}
+.pm.me3{--s3:var(--c)}.pm.me4{--s4:var(--c)}.pm.me5{--s5:var(--c)}
+.pm::after{content:"";position:absolute;left:50%;bottom:1.5cqw;width:38cqw;height:6cqw;margin-left:-19cqw;background:radial-gradient(closest-side,rgba(23,21,15,.3),transparent)}
+.pm .tag{position:absolute;left:0;font-size:12px;font-weight:800;color:#fff;background:var(--ink);padding:3px 10px;border-radius:20px;transform:translateY(-50%)}
+.pm .tag::after{content:"";position:absolute;left:100%;top:50%;width:16cqw;border-top:2px dashed var(--ink)}
+.pm.me1 .tag{top:20.7%}.pm.me2 .tag{top:34.4%}.pm.me3 .tag{top:48.1%}.pm.me4 .tag{top:61.8%}.pm.me5 .tag{top:75.5%}
+.pm .spin{position:absolute;z-index:1;left:50%;bottom:6cqw;width:28cqw;height:27.6cqw;margin-left:-14cqw;transform-style:preserve-3d;animation:pmr 16s linear infinite}
+@keyframes pmr{from{transform:rotateX(-12deg) rotateY(35deg)}to{transform:rotateX(-12deg) rotateY(395deg)}}
+.pm .spin i{position:absolute;inset:0;transform-origin:50% 100%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(var(--g1) 0 19.3%,#F4EFE3 19.3% 20%,var(--g2) 20% 39.3%,#F4EFE3 39.3% 40%,var(--s3) 40% 59.3%,#F4EFE3 59.3% 60%,var(--s4) 60% 79.3%,#F4EFE3 79.3% 80%,var(--s5) 80%)}
+.pm .spin i:nth-child(1){transform:rotateY(0deg) translateZ(14cqw) rotateX(30.47deg)}
+.pm .spin i:nth-child(2){transform:rotateY(90deg) translateZ(14cqw) rotateX(30.47deg);filter:brightness(.8)}
+.pm .spin i:nth-child(3){transform:rotateY(180deg) translateZ(14cqw) rotateX(30.47deg);filter:brightness(.64)}
+.pm .spin i:nth-child(4){transform:rotateY(270deg) translateZ(14cqw) rotateX(30.47deg);filter:brightness(.9)}
+@media (prefers-reduced-motion:reduce){.pm .spin{animation:none;transform:rotateX(-12deg) rotateY(35deg)}}
 .lab&gt;small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--sub);margin:14px 0 2px}
 .lab&gt;small:first-child{margin-top:0}
 .lab div{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:700;color:#A39A86}
@@ -316,6 +336,16 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
 .who2 small{display:block;font-size:13px;color:var(--sub);margin-top:8px}
 .foot{font-size:12px;color:var(--sub);margin-top:34px;padding-top:14px;border-top:3px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .foot b{color:var(--ink);font-size:15px;font-weight:900}
+.sh{background:var(--ink);color:#F4EFE3;border-radius:4px;padding:18px 20px;margin-top:20px}
+.sh b{font-size:19px;font-weight:900;letter-spacing:-.03em}
+.sh p{font-size:15px;line-height:1.5;color:#D8CFBB;margin:8px 0 12px;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.sh button{font-family:inherit;font-size:15px;font-weight:900;color:#fff;background:var(--c);border:0;border-radius:20px;padding:9px 18px;cursor:pointer}
+.sh small{display:block;font-size:12px;color:#A39A86;margin-top:10px}
+.fb{margin-top:24px;border:2px solid var(--ink);border-radius:4px;padding:16px 18px;font-size:15px;line-height:1.55}
+.fb b{display:block;font-size:18px;font-weight:900;letter-spacing:-.03em;margin-bottom:4px}
+.fb span{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fb a{font-size:14px;font-weight:800;color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:6px 14px;text-decoration:none}
+.fb small{display:block;font-size:12px;color:var(--sub);margin-top:10px}
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;div class="p" style="--c:【내 단계 색】"&gt;
 &lt;div class="card"&gt;
@@ -343,6 +373,7 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
   &lt;div class="cta"&gt;&lt;span class="bar"&gt;&lt;/span&gt;&lt;p&gt;&lt;b&gt;너는 몇 년도에 살아?&lt;/b&gt;인스타 @now.trending.kr 프로필 링크 · 태그하면 스토리에 소개&lt;/p&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;div class="dt"&gt;
+  &lt;div class="sh"&gt;&lt;b&gt;친구한테 자랑하기&lt;/b&gt;&lt;p id="shtx"&gt;나 AI 진단 해 봤는데 【내 단계 연도 ○○○○년】에 살고 있대. 【유형 이름】 【종합 점수】점. 너는 몇 년도야? https://nowtrending-kr.github.io/ai-position/&lt;/p&gt;&lt;button type="button" id="shbt"&gt;이 글 복사하기&lt;/button&gt;&lt;small&gt;첫 화면을 캡처해서 스토리에 올리고 @now.trending.kr 태그하면 소개해 줄게.&lt;/small&gt;&lt;/div&gt;
   &lt;div class="h" style="margin-top:20px"&gt;&lt;i&gt;01&lt;/i&gt;&lt;b&gt;항목별 소견&lt;/b&gt;&lt;small&gt;막대가 길수록 앞서 나가는 쪽&lt;/small&gt;&lt;/div&gt;
   &lt;div class="ax"&gt;&lt;div class="l"&gt;&lt;span class="k"&gt;자동화&lt;small&gt;일을 손으로 하나, 시스템으로 돌리나&lt;/small&gt;&lt;/span&gt;&lt;span class="n"&gt;&lt;b&gt;【점수】&lt;/b&gt;【시스템이 함 또는 손으로 함】&lt;/span&gt;&lt;/div&gt;&lt;div class="t"&gt;&lt;i style="width:【점수】%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class="ax"&gt;&lt;div class="l"&gt;&lt;span class="k"&gt;주도권&lt;small&gt;방향과 마지막 결정을 누가 쥐나&lt;/small&gt;&lt;/span&gt;&lt;span class="n"&gt;&lt;b&gt;【점수】&lt;/b&gt;【내가 쥠 또는 AI가 쥠】&lt;/span&gt;&lt;/div&gt;&lt;div class="t"&gt;&lt;i style="width:【점수】%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
@@ -359,13 +390,10 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
   &lt;/div&gt;
   &lt;div class="h"&gt;&lt;i&gt;03&lt;/i&gt;&lt;b&gt;2050년 미래 계급 예측&lt;/b&gt;&lt;small&gt;이대로 쭉 가면&lt;/small&gt;&lt;/div&gt;
   &lt;div class="pyr"&gt;
-    &lt;svg class="py3" viewBox="0 0 320 262" role="img" aria-label="2050년 계급 피라미드. 위 두 층이 지배 계층, 아래 세 층이 피지배 계층"&gt;
-      &lt;g class="sub"&gt;&lt;polygon class="l" points="10,152 160,227 160,257 10,182"/&gt;&lt;polygon class="r" points="310,152 160,227 160,257 310,182"/&gt;&lt;polygon class="a" points="160,77 310,152 160,227 10,152"/&gt;&lt;/g&gt;
-      &lt;g class="sub"&gt;&lt;polygon class="l" points="38,122 160,183 160,213 38,152"/&gt;&lt;polygon class="r" points="282,122 160,183 160,213 282,152"/&gt;&lt;polygon class="a" points="160,61 282,122 160,183 38,122"/&gt;&lt;/g&gt;
-      &lt;g class="sub"&gt;&lt;polygon class="l" points="66,92 160,139 160,169 66,122"/&gt;&lt;polygon class="r" points="254,92 160,139 160,169 254,122"/&gt;&lt;polygon class="a" points="160,45 254,92 160,139 66,92"/&gt;&lt;/g&gt;
-      &lt;g class="dom"&gt;&lt;polygon class="l" points="94,62 160,95 160,125 94,92"/&gt;&lt;polygon class="r" points="226,62 160,95 160,125 226,92"/&gt;&lt;polygon class="a" points="160,29 226,62 160,95 94,62"/&gt;&lt;/g&gt;
-      &lt;g class="dom"&gt;&lt;polygon class="l" points="122,32 160,51 160,81 122,62"/&gt;&lt;polygon class="r" points="198,32 160,51 160,81 198,62"/&gt;&lt;polygon class="a" points="160,13 198,32 160,51 122,32"/&gt;&lt;/g&gt;
-    &lt;/svg&gt;
+    &lt;div class="pm me【내 계급 번호 1~5】" role="img" aria-label="2050년 계급 피라미드. 금색인 위 두 층이 지배 계층, 아래 세 층이 피지배 계층"&gt;
+      &lt;span class="tag"&gt;나&lt;/span&gt;
+      &lt;div class="spin"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+    &lt;/div&gt;
     &lt;div class="lab"&gt;
       &lt;small&gt;지배 계층&lt;/small&gt;
       &lt;div&gt;AI 귀족&lt;i&gt;총지휘자&lt;/i&gt;&lt;/div&gt;
@@ -397,9 +425,11 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
   &lt;/div&gt;
   &lt;div class="h"&gt;&lt;i&gt;07&lt;/i&gt;&lt;b&gt;오스마니가 누구야?&lt;/b&gt;&lt;small&gt;이 진단의 틀을 따온 사람&lt;/small&gt;&lt;/div&gt;
   &lt;div class="who2"&gt;애디 오스마니. 구글에서 14년 넘게 크롬을 만들었고, 2026년 9월부터는 앤트로픽에서 클로드 코드를 만드는 개발자야. 개발자들이 찾아 읽는 책과 글을 여럿 썼어.&lt;small&gt;이 진단은 그 사람이 쓴 글 두 편에서 틀을 따온 비공식 놀이야. 본인이 만들거나 확인한 건 아니야.&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="fb"&gt;&lt;b&gt;이 진단, 고칠 데 있어?&lt;/b&gt;점수가 이상하거나 화면이 깨지면 알려 줘. 다음 판에 고칠게.&lt;span&gt;&lt;a href="https://ig.me/m/now.trending.kr" target="_blank" rel="noopener"&gt;인스타 디엠 보내기&lt;/a&gt;&lt;a href="https://www.instagram.com/now.trending.kr/" target="_blank" rel="noopener"&gt;진단 게시물에 댓글 달기&lt;/a&gt;&lt;/span&gt;&lt;small&gt;디엠 첫 줄에 "진단"이라고 쓰고, 어떤 AI를 썼는지 같이 적어 주면 빨리 고쳐.&lt;/small&gt;&lt;/div&gt;
   &lt;div class="foot"&gt;&lt;span&gt;재미로 보는 비공식 진단 · 애디 오스마니의 글에서 틀을 따옴&lt;/span&gt;&lt;b&gt;인스타 @now.trending.kr&lt;/b&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
+&lt;script&gt;(function(){var b=document.getElementById('shbt'),p=document.getElementById('shtx');if(!b||!p)return;b.addEventListener('click',function(){var t=p.textContent;function ok(){b.textContent='복사됐어. 붙여 넣어 봐'}function no(){var r=document.createRange();r.selectNodeContents(p);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var d=false;try{d=document.execCommand('copy')}catch(e){}if(d){ok()}else{b.textContent='글을 길게 눌러 복사해 줘'}}if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,no)}else{no()}})})();&lt;/script&gt;
 &lt;/body&gt;&lt;/html&gt;
 </textarea>
 <script>
@@ -407,5 +437,7 @@ var btn=document.getElementById('copy'),ok=document.getElementById('ok'),src=doc
 function done(){ok.textContent='복사됐어. 이제 AI 대화창에 붙여 넣어.';btn.textContent='다시 복사하기';}
 function fallback(){src.style.left='0';src.select();src.setSelectionRange(0,src.value.length);var r=false;try{r=document.execCommand('copy');}catch(e){}src.style.left='-9999px';btn.focus();if(r){done();}else{ok.textContent='복사가 막혔어. 버튼을 길게 눌러 다시 해 봐.';}}
 btn.addEventListener('click',function(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(src.value).then(done,fallback);}else{fallback();}});
+var sb=document.getElementById('share'),SU='https://nowtrending-kr.github.io/ai-position/',ST='너는 지금 몇 년도에 살고 있어? AI한테 붙여 넣으면 진단서로 나와. 3분이면 돼.';
+sb.addEventListener('click',function(){function cp(){function y(){sb.textContent='링크 복사됐어. 카톡에 붙여 넣어.';}function n(){sb.textContent=SU;}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(ST+' '+SU).then(y,n);}else{n();}}if(navigator.share){navigator.share({title:'오스마니 표 AI 내 위치 진단',text:ST,url:SU}).catch(function(e){if(!e||e.name!=='AbortError'){cp();}});}else{cp();}});
 </script>
 </body></html>
