@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오스마니 표 AI 내 위치 진단</title>
+<meta name="description" content="너는 지금 몇 년도에 살고 있어? 평소 쓰는 AI한테 붙여 넣으면 포스터 한 장으로 나오는 3분 진단.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="오스마니 표 AI 내 위치 진단">
+<meta property="og:description" content="너는 지금 몇 년도에 살고 있어? AI한테 붙여 넣으면 포스터 한 장으로 나옴 · 3분">
+<meta property="og:image" content="https://nowtrending-kr.github.io/ai-position/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#14122B;color:#fff;font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;word-break:keep-all;line-height:1.5}
+.w{max-width:520px;margin:0 auto;padding:32px 22px 48px}
+.t{font-size:16px;font-weight:800;color:#A9A4E8}
+h1{font-size:34px;line-height:1.25;margin:10px 0 14px}
+h1 b{color:#FFD84D}
+.d{font-size:16px;color:#D8D6F5;margin-bottom:22px}
+.btn{display:block;width:100%;border:0;border-radius:16px;background:#FFD84D;color:#14122B;font-size:20px;font-weight:800;padding:18px;font-family:inherit;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.ok{min-height:24px;margin:10px 0 0;font-size:15px;color:#FFD84D;text-align:center}
+h2{font-size:18px;margin:30px 0 12px;color:#A9A4E8}
+ol{list-style:none}
+ol li{background:#211E45;border-radius:14px;padding:14px 16px 14px 52px;margin-bottom:10px;font-size:16px;position:relative}
+ol li b{position:absolute;left:18px;top:12px;font-size:20px;color:#FFD84D}
+.ai{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ai a{flex:1;min-width:90px;text-align:center;background:#2A2756;color:#fff;text-decoration:none;border-radius:10px;padding:10px 0;font-size:15px;font-weight:700}
+img{width:100%;border-radius:16px;display:block}
+.n{font-size:14px;color:#A9A4E8;margin-top:8px}
+.f{font-size:13px;color:#6F6AA8;margin-top:34px}
+textarea{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
+</style></head><body>
+<div class="w">
+  <div class="t">오스마니 표 AI 내 위치 진단</div>
+  <h1>너는 지금<br><b>몇 년도</b>에 살고 있어?</h1>
+  <p class="d">평소 쓰는 AI가 지금까지 나눈 대화를 보고 채점해 줘. 질문 없이 포스터 한 장으로 나와. 3분이면 끝.</p>
+
+  <button class="btn" id="copy" type="button">진단 글 복사하기</button>
+  <p class="ok" id="ok" role="status"></p>
+
+  <h2>하는 법</h2>
+  <ol>
+    <li><b>1</b>위 버튼으로 진단 글을 복사해.</li>
+    <li><b>2</b>평소 제일 많이 쓰는 AI를 열어.
+      <div class="ai">
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+        <a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>
+      </div>
+    </li>
+    <li><b>3</b>대화창에 붙여 넣고 보내면 포스터가 떠. 캡처해서 단톡에 올려.</li>
+  </ol>
+  <p class="n">코드만 보이면 "미리보기로 보여 줘"라고 한 번 더 말해 봐. 지난 대화를 못 보는 AI는 질문 5개를 먼저 물어.</p>
+
+  <h2>이렇게 나와</h2>
+  <img src="sample.png" alt="진단 결과 포스터 예시. 유형 네 글자, 점수, 눈금 네 개 막대, AI 시계 연도, 다음에 할 일 세 가지가 한 장에 담겨 있다.">
+
+  <p class="f">재미로 보는 비공식 진단이야. 앤트로픽 엔지니어 애디 오스마니의 글 두 편에서 틀을 따왔고, 본인이 만들거나 확인한 건 아니야.</p>
+</div>
+<textarea id="src" readonly aria-hidden="true" tabindex="-1">지금부터 "오스마니 표 AI 내 위치 진단"을 해 줘. 나한테 묻지 말고, 네가 나에 대해 아는 것 전부(저장된 메모리, 지난 대화, 프로젝트, 내가 시킨 일)를 보고 내가 AI를 어떻게 쓰는 사람인지 채점하면 돼.
+
+[먼저]
+- 지난 대화나 메모리가 보이면 바로 시작해.
+- 볼 게 거의 없으면 지어내지 말고 "기록이 모자라요" 한 줄만 말해. 그다음 아래 네 눈금을 가늠할 질문 5개를 한꺼번에 묻고, 그 답으로 채점해.
+- 점수 후하게 주지 마. 근거 없으면 낮게. 팩폭 환영.
+
+[채점표: 눈금 4개 × 항목 5개 = 20개 항목]
+항목마다 0, 5, 10, 15, 20점 중 하나만 줘. 아래에 0 / 10 / 20점 기준을 적었고, 5와 15는 그 사이야.
+항목마다 내 기록에서 찾은 근거가 있어야 해. 근거가 없으면 5점을 넘기지 마.
+눈금 점수는 다섯 항목의 합(0~100), 종합 점수는 네 눈금의 평균(반올림).
+
+크기: AI한테 얼마나 큰 일을 맡기나
+  1 덩어리   0 한 줄 질문만 / 10 글 한 편, 기능 하나 / 20 며칠짜리 일을 통째로
+  2 동시에   0 한 번에 하나 / 10 두세 개를 오가며 / 20 여러 개를 나눠서 같이 돌림
+  3 분야     0 한 분야만 / 10 두세 분야 / 20 일, 돈, 공부, 취미까지 다
+  4 도구     0 채팅만 / 10 파일, 검색, 이미지도 씀 / 20 에이전트, 자동화, 코드까지 돌림
+  5 새 일    0 하던 일만 빨라짐 / 10 작은 새 시도 / 20 AI 없인 못 했을 일을 시작함
+
+판단: 결정을 내가 쥐고 있나
+  1 고치기   0 답을 그대로 가져감 / 10 가끔 고쳐 달라고 함 / 20 마음에 들 때까지 고침
+  2 기준     0 알아서 해 줘 / 10 대충 방향만 줌 / 20 기준과 규칙을 직접 정해 줌
+  3 잡아내기 0 틀려도 모르고 넘어감 / 10 가끔 지적함 / 20 AI가 틀린 걸 자주 잡아냄
+  4 큰 결정  0 AI가 하라는 대로 / 10 반반 / 20 중요한 건 참고만 하고 직접 정함
+  5 이해     0 왜 그렇게 됐는지 모름 / 10 대충 앎 / 20 AI가 한 일을 자기 말로 설명함
+
+확인: 맞는지 어떻게 보나
+  1 습관     0 안 봄 / 10 가끔 훑어봄 / 20 내보내기 전에 매번 봄
+  2 기준표   0 감으로 / 10 머릿속 기준 / 20 글로 적어 둔 체크리스트가 있음
+  3 다시 검사 0 안 시킴 / 10 가끔 "놓친 거 없어?" / 20 매번 AI나 다른 AI한테 검수시킴
+  4 자동 장치 0 없음 / 10 한 군데에만 있음 / 20 테스트나 자동 검사가 여러 일에 붙어 있음
+  5 손 떼기  0 전부 내가 직접 봐야 나감 / 10 일부는 안 봐도 나감 / 20 절반 넘게 안 봐도 믿고 나감
+
+집중: 한 가지를 깊게 파나
+  1 기간     0 매번 다른 얘기 / 10 한 가지를 1~3개월 / 20 3개월 넘게 꾸준히
+  2 끝맺음   0 벌이기만 함 / 10 절반쯤 끝냄 / 20 시작한 건 대부분 끝냄
+  3 숫자     0 결과를 안 봄 / 10 가끔 봄 / 20 정해 놓고 숫자 보며 고침
+  4 갈아타기 0 자주 새 판으로 옮김 / 10 가끔 / 20 거의 안 옮김
+  5 1순위    0 전부 동시에 / 10 두세 개가 1순위 / 20 지금 미는 한 가지가 분명함
+
+[글자] 50 이상이면 앞, 50 미만이면 뒤.
+크기 L(크게)/S(작게) · 판단 H(쥠)/Y(넘김) · 확인 A(장치)/E(눈) · 집중 D(깊게)/W(넓게)
+
+[단계와 AI 시계] 올해는 2026년이야.
+1~20   Lv.1 구경꾼 🐣  2022년에 사는 중, 남들보다 4년 뒤
+21~40  Lv.2 심부름꾼 🏃  2024년에 사는 중, 남들보다 2년 뒤
+41~60  Lv.3 현장 감독 👷  2026년에 사는 중, 딱 지금
+61~80  Lv.4 공장장 🏭  2028년에 사는 중, 남들보다 2년 앞
+81~100 Lv.5 설계자 🧠  2030년에 사는 중, 남들보다 4년 앞
+
+[유형 이름]
+LHAD 설계자 / LHAW 문어발 공장장 / LHED 장인 감독 / LHEW 발 넓은 감독
+LYAD 자동항해 선장 / LYAW 방임 회장 / LYED 올인 승부사 / LYEW 방임 사장
+SHAD 꼼꼼한 정비사 / SHAW 취미 발명가 / SHED 장인 / SHEW 신중한 탐색가
+SYAD 매뉴얼 신봉자 / SYAW 유행 수집가 / SYED 복붙 모범생 / SYEW 구경꾼
+
+[채울 내용]
+- 팩폭: 나를 한 문장으로 찌르는 말. 웃기되 내가 실제로 한 일에서 뽑아.
+- 2030년 예보: 이대로 가면 2030년에 내가 어떤 모습일지 한 줄. 뒤처지는지 앞서가는지 분명하게.
+- 필살기, 약점, 말버릇(내가 너한테 자주 하는 말), 찰떡 유형, 상극 유형, 닮은꼴(직업이나 캐릭터). 각각 15자 안쪽.
+- 다음 할 일 3가지: 제일 낮은 눈금을 올리는 일로, 내가 실제 하는 일에 맞춰서. 각각 22자 안쪽.
+- 말투는 친구가 놀리듯 편하게. 보고서 말투 금지.
+
+[내보내는 방법]
+결과는 포스터 한 장으로만 보여 줘. 아래 HTML 틀에서 【 】 부분만 내 결과로 바꿔서 미리보기(아티팩트나 캔버스)로 띄워. 틀의 모양, 색, 크기는 건드리지 마.
+- 막대 길이(width)는 눈금 점수 그대로. 50 미만인 막대에는 class="lo"를 붙여.
+- 단계 다섯 칸 중 내 단계 칸에만 class="on"을 붙여.
+- 미리보기를 못 띄우면 같은 순서로 글자 포스터를 만들어. 막대는 ████░░░░░░ 처럼 한 칸에 10점.
+- 포스터 아래에 "세부 채점표"를 표로 붙여 줘. 20개 항목마다 점수와 근거 한 줄씩(눈금, 항목, 점수, 근거). 그 밖의 설명은 세 줄 안으로.
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;오스마니 표 AI 내 위치 진단&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0c0b1c;display:flex;justify-content:center}
+.p{width:1080px;height:1350px;background:#14122B;color:#fff;font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;padding:48px 60px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;word-break:keep-all}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:22px;color:#A9A4E8}
+.top b{font-size:30px;color:#fff}
+.hero{display:flex;justify-content:space-between;align-items:center}
+.code{font-size:120px;font-weight:800;letter-spacing:8px;color:#FFD84D;line-height:1}
+.name{font-size:46px;font-weight:800;margin-top:8px}
+.score{width:196px;height:196px;border-radius:50%;border:10px solid #FFD84D;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score b{font-size:88px;line-height:1}
+.score span{font-size:22px;color:#A9A4E8}
+.lv{display:inline-block;background:#FFD84D;color:#14122B;font-size:25px;font-weight:800;padding:6px 20px;border-radius:40px;margin-top:10px}
+.quote{background:#211E45;border-left:8px solid #FFD84D;padding:14px 24px;font-size:26px;font-weight:700;line-height:1.4}
+.h{font-size:23px;color:#A9A4E8;font-weight:700;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:16px;font-size:25px;font-weight:700;margin-bottom:5px}
+.row .k{width:70px}
+.row .t{flex:1;height:22px;background:#2A2756;border-radius:15px;overflow:hidden}
+.row .t i{display:block;height:100%;background:#8C84F0;border-radius:15px}
+.row .t i.lo{background:#FF7A59}
+.row .n{width:56px;text-align:right}
+.row .s{width:80px;color:#A9A4E8;font-size:23px}
+.clock{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.clock b{font-size:44px;color:#FFD84D;font-weight:800}
+.clock span{font-size:25px;font-weight:700}
+.map{display:flex;justify-content:space-between;gap:10px}
+.map div{flex:1;text-align:center;background:#211E45;border-radius:14px;padding:8px 0;font-size:20px;color:#A9A4E8;line-height:1.3}
+.map div b{display:block;font-size:24px;color:#fff}
+.map .on{background:#FFD84D;color:#14122B;font-weight:800}
+.map .on b{color:#14122B}
+.fore{font-size:23px;margin-top:8px;color:#fff}
+.fore b{color:#FFD84D}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid div{background:#211E45;border-radius:14px;padding:10px 16px;font-size:21px;line-height:1.3}
+.grid div b{display:block;color:#FFD84D;font-size:20px;margin-bottom:2px}
+.next li{list-style:none;font-size:23px;line-height:1.3;margin-bottom:3px;padding-left:36px;position:relative}
+.next li b{position:absolute;left:0;color:#FFD84D}
+.foot{font-size:19px;color:#6F6AA8;display:flex;justify-content:space-between}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class="p"&gt;
+  &lt;div class="top"&gt;&lt;b&gt;오스마니 표 AI 내 위치 진단&lt;/b&gt;&lt;span&gt;채점 · 【너의 이름: ChatGPT, Claude, Gemini 등】&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="hero"&gt;
+    &lt;div&gt;
+      &lt;div class="code"&gt;【네 글자】&lt;/div&gt;
+      &lt;div class="name"&gt;【유형 이름】&lt;/div&gt;
+      &lt;div class="lv"&gt;【Lv.○ 단계 이름 + 이모지】&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="score"&gt;&lt;b&gt;【종합 점수】&lt;/b&gt;&lt;span&gt;/ 100&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="quote"&gt;"【팩폭 한 문장, 두 줄 안쪽】"&lt;/div&gt;
+  &lt;div&gt;
+    &lt;div class="h"&gt;내 눈금&lt;/div&gt;
+    &lt;div class="row"&gt;&lt;span class="k"&gt;크기&lt;/span&gt;&lt;span class="t"&gt;&lt;i style="width:【점수】%"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class="n"&gt;【점수】&lt;/span&gt;&lt;span class="s"&gt;【크게 또는 작게】&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="row"&gt;&lt;span class="k"&gt;판단&lt;/span&gt;&lt;span class="t"&gt;&lt;i style="width:【점수】%"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class="n"&gt;【점수】&lt;/span&gt;&lt;span class="s"&gt;【쥠 또는 넘김】&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="row"&gt;&lt;span class="k"&gt;확인&lt;/span&gt;&lt;span class="t"&gt;&lt;i style="width:【점수】%"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class="n"&gt;【점수】&lt;/span&gt;&lt;span class="s"&gt;【장치 또는 눈】&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="row"&gt;&lt;span class="k"&gt;집중&lt;/span&gt;&lt;span class="t"&gt;&lt;i style="width:【점수】%"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class="n"&gt;【점수】&lt;/span&gt;&lt;span class="s"&gt;【깊게 또는 넓게】&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;div class="clock"&gt;&lt;span&gt;내 AI 시계&lt;/span&gt;&lt;b&gt;【○○○○년】&lt;/b&gt;&lt;span&gt;【남들보다 ○년 앞서 사는 중 / ○년 뒤처진 중 / 딱 지금 사는 중】&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="map"&gt;
+      &lt;div&gt;&lt;b&gt;2022&lt;/b&gt;🐣 구경꾼&lt;/div&gt;
+      &lt;div&gt;&lt;b&gt;2024&lt;/b&gt;🏃 심부름꾼&lt;/div&gt;
+      &lt;div&gt;&lt;b&gt;2026&lt;/b&gt;👷 현장 감독&lt;/div&gt;
+      &lt;div&gt;&lt;b&gt;2028&lt;/b&gt;🏭 공장장&lt;/div&gt;
+      &lt;div&gt;&lt;b&gt;2030&lt;/b&gt;🧠 설계자&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="fore"&gt;&lt;b&gt;2030년 예보&lt;/b&gt; 【한 줄 예보】&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="grid"&gt;
+    &lt;div&gt;&lt;b&gt;필살기&lt;/b&gt;【】&lt;/div&gt;
+    &lt;div&gt;&lt;b&gt;약점&lt;/b&gt;【】&lt;/div&gt;
+    &lt;div&gt;&lt;b&gt;말버릇&lt;/b&gt;【】&lt;/div&gt;
+    &lt;div&gt;&lt;b&gt;찰떡 유형&lt;/b&gt;【네 글자 + 이름】&lt;/div&gt;
+    &lt;div&gt;&lt;b&gt;상극 유형&lt;/b&gt;【네 글자 + 이름】&lt;/div&gt;
+    &lt;div&gt;&lt;b&gt;닮은꼴&lt;/b&gt;【】&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;div class="h"&gt;【다음 단계 연도】년까지 가려면 · 【남은 점수】점 남음&lt;/div&gt;
+    &lt;ul class="next"&gt;
+      &lt;li&gt;&lt;b&gt;1&lt;/b&gt;【할 일】&lt;/li&gt;
+      &lt;li&gt;&lt;b&gt;2&lt;/b&gt;【할 일】&lt;/li&gt;
+      &lt;li&gt;&lt;b&gt;3&lt;/b&gt;【할 일】&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;div class="foot"&gt;&lt;span&gt;재미로 보는 비공식 진단 · 앤트로픽 엔지니어 애디 오스마니의 글에서 따옴&lt;/span&gt;&lt;span&gt;너는 몇 년도에 살아?&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;
+</textarea>
+<script>
+var btn=document.getElementById('copy'),ok=document.getElementById('ok'),src=document.getElementById('src');
+function done(){ok.textContent='복사됐어. 이제 AI 대화창에 붙여 넣어.';btn.textContent='다시 복사하기';}
+function fallback(){src.style.left='0';src.select();src.setSelectionRange(0,src.value.length);var r=false;try{r=document.execCommand('copy');}catch(e){}src.style.left='-9999px';btn.focus();if(r){done();}else{ok.textContent='복사가 막혔어. 버튼을 길게 눌러 다시 해 봐.';}}
+btn.addEventListener('click',function(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(src.value).then(done,fallback);}else{fallback();}});
+</script>
+</body></html>
