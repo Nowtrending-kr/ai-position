@@ -90,30 +90,30 @@ body{background:#2B2823;font-family:'Pretendard Variable','Pretendard','Apple SD
 @keyframes pmr{from{transform:rotateX(-12deg) rotateY(35deg)}to{transform:rotateX(-12deg) rotateY(395deg)}}
 .pm .spin i{position:absolute;inset:0;transform-origin:50% 100%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(var(--g1) 0 19.3%,#F4EFE3 19.3% 20%,var(--g2) 20% 39.3%,#F4EFE3 39.3% 40%,var(--s3) 40% 59.3%,#F4EFE3 59.3% 60%,var(--s4) 60% 79.3%,#F4EFE3 79.3% 80%,var(--s5) 80%)}
 .pm .spin i:nth-child(1){transform:rotateY(0deg) translateZ(14cqw) rotateX(30.47deg)}
-.pm .spin i:nth-child(2){transform:rotateY(90deg) translateZ(14cqw) rotateX(30.47deg);filter:brightness(.8)}
-.pm .spin i:nth-child(3){transform:rotateY(180deg) translateZ(14cqw) rotateX(30.47deg);filter:brightness(.64)}
-.pm .spin i:nth-child(4){transform:rotateY(270deg) translateZ(14cqw) rotateX(30.47deg);filter:brightness(.9)}
-.pm .spin i::before,.pm .spin i::after{content:"";position:absolute;left:0;width:100%;height:20%;background:#FF1E12;animation:pmb .7s steps(1,end) infinite}
+.pm .spin i:nth-child(2){transform:rotateY(90deg) translateZ(14cqw) rotateX(30.47deg);background-image:linear-gradient(rgba(23,21,15,0.2),rgba(23,21,15,0.2)),linear-gradient(var(--g1) 0 19.3%,#F4EFE3 19.3% 20%,var(--g2) 20% 39.3%,#F4EFE3 39.3% 40%,var(--s3) 40% 59.3%,#F4EFE3 59.3% 60%,var(--s4) 60% 79.3%,#F4EFE3 79.3% 80%,var(--s5) 80%)}
+.pm .spin i:nth-child(3){transform:rotateY(180deg) translateZ(14cqw) rotateX(30.47deg);background-image:linear-gradient(rgba(23,21,15,0.36),rgba(23,21,15,0.36)),linear-gradient(var(--g1) 0 19.3%,#F4EFE3 19.3% 20%,var(--g2) 20% 39.3%,#F4EFE3 39.3% 40%,var(--s3) 40% 59.3%,#F4EFE3 59.3% 60%,var(--s4) 60% 79.3%,#F4EFE3 79.3% 80%,var(--s5) 80%)}
+.pm .spin i:nth-child(4){transform:rotateY(270deg) translateZ(14cqw) rotateX(30.47deg);background-image:linear-gradient(rgba(23,21,15,0.1),rgba(23,21,15,0.1)),linear-gradient(var(--g1) 0 19.3%,#F4EFE3 19.3% 20%,var(--g2) 20% 39.3%,#F4EFE3 39.3% 40%,var(--s3) 40% 59.3%,#F4EFE3 59.3% 60%,var(--s4) 60% 79.3%,#F4EFE3 79.3% 80%,var(--s5) 80%)}
+.pm .spin i::before,.pm .spin i::after{content:"";position:absolute;left:0;width:100%;height:20%;background:linear-gradient(#FF2D6F,#FF0A4A);animation:pmb .7s steps(1,end) infinite}
 .pm .spin i::before{animation:pmb .7s steps(1,end) infinite,pms 16s step-end infinite}
 .pm .spin i:nth-child(1)::before{animation-delay:0s,-9.556s}.pm .spin i:nth-child(2)::before{animation-delay:0s,-13.556s}.pm .spin i:nth-child(3)::before{animation-delay:0s,-1.556s}.pm .spin i:nth-child(4)::before{animation-delay:0s,-5.556s}
 @keyframes pmb{0%{opacity:1}55%{opacity:.08}}
 @keyframes pms{0%{clip-path:var(--pl)}50%{clip-path:var(--pr)}}
 @media (prefers-reduced-motion:reduce){.pm .spin i::before,.pm .spin i::after{animation:none}.pm .spin i::before{clip-path:var(--pl)}}
 .pm.me1 .spin i::before,.pm.me1 .spin i::after{top:0%}
-.pm.me1 .spin i::after{clip-path:polygon(50.00% 0.0%,50.00% 0.0%,52.20% 22.0%,47.80% 22.0%,42.20% 78.0%,57.80% 78.0%,60.00% 100.0%,40.00% 100.0%)}
-.pm.me1 .spin i{--pl:polygon(50.00% 0.0%,50.00% 0.0%,44.60% 100.0%,40.00% 100.0%);--pr:polygon(50.00% 0.0%,50.00% 0.0%,55.40% 100.0%,60.00% 100.0%)}
+.pm.me1 .spin i::after{clip-path:polygon(50.00% 0.0%,50.00% 0.0%,51.50% 15.0%,48.50% 15.0%,41.50% 85.0%,58.50% 85.0%,60.00% 100.0%,40.00% 100.0%)}
+.pm.me1 .spin i{--pl:polygon(50.00% 0.0%,50.00% 0.0%,43.00% 100.0%,40.00% 100.0%);--pr:polygon(50.00% 0.0%,50.00% 0.0%,57.00% 100.0%,60.00% 100.0%)}
 .pm.me2 .spin i::before,.pm.me2 .spin i::after{top:20%}
-.pm.me2 .spin i::after{clip-path:polygon(40.00% 0.0%,60.00% 0.0%,62.20% 22.0%,37.80% 22.0%,32.20% 78.0%,67.80% 78.0%,70.00% 100.0%,30.00% 100.0%)}
-.pm.me2 .spin i{--pl:polygon(40.00% 0.0%,44.60% 0.0%,34.60% 100.0%,30.00% 100.0%);--pr:polygon(60.00% 0.0%,55.40% 0.0%,65.40% 100.0%,70.00% 100.0%)}
+.pm.me2 .spin i::after{clip-path:polygon(40.00% 0.0%,60.00% 0.0%,61.50% 15.0%,38.50% 15.0%,31.50% 85.0%,68.50% 85.0%,70.00% 100.0%,30.00% 100.0%)}
+.pm.me2 .spin i{--pl:polygon(40.00% 0.0%,43.00% 0.0%,33.00% 100.0%,30.00% 100.0%);--pr:polygon(60.00% 0.0%,57.00% 0.0%,67.00% 100.0%,70.00% 100.0%)}
 .pm.me3 .spin i::before,.pm.me3 .spin i::after{top:40%}
-.pm.me3 .spin i::after{clip-path:polygon(30.00% 0.0%,70.00% 0.0%,72.20% 22.0%,27.80% 22.0%,22.20% 78.0%,77.80% 78.0%,80.00% 100.0%,20.00% 100.0%)}
-.pm.me3 .spin i{--pl:polygon(30.00% 0.0%,34.60% 0.0%,24.60% 100.0%,20.00% 100.0%);--pr:polygon(70.00% 0.0%,65.40% 0.0%,75.40% 100.0%,80.00% 100.0%)}
+.pm.me3 .spin i::after{clip-path:polygon(30.00% 0.0%,70.00% 0.0%,71.50% 15.0%,28.50% 15.0%,21.50% 85.0%,78.50% 85.0%,80.00% 100.0%,20.00% 100.0%)}
+.pm.me3 .spin i{--pl:polygon(30.00% 0.0%,33.00% 0.0%,23.00% 100.0%,20.00% 100.0%);--pr:polygon(70.00% 0.0%,67.00% 0.0%,77.00% 100.0%,80.00% 100.0%)}
 .pm.me4 .spin i::before,.pm.me4 .spin i::after{top:60%}
-.pm.me4 .spin i::after{clip-path:polygon(20.00% 0.0%,80.00% 0.0%,82.20% 22.0%,17.80% 22.0%,12.20% 78.0%,87.80% 78.0%,90.00% 100.0%,10.00% 100.0%)}
-.pm.me4 .spin i{--pl:polygon(20.00% 0.0%,24.60% 0.0%,14.60% 100.0%,10.00% 100.0%);--pr:polygon(80.00% 0.0%,75.40% 0.0%,85.40% 100.0%,90.00% 100.0%)}
+.pm.me4 .spin i::after{clip-path:polygon(20.00% 0.0%,80.00% 0.0%,81.50% 15.0%,18.50% 15.0%,11.50% 85.0%,88.50% 85.0%,90.00% 100.0%,10.00% 100.0%)}
+.pm.me4 .spin i{--pl:polygon(20.00% 0.0%,23.00% 0.0%,13.00% 100.0%,10.00% 100.0%);--pr:polygon(80.00% 0.0%,77.00% 0.0%,87.00% 100.0%,90.00% 100.0%)}
 .pm.me5 .spin i::before,.pm.me5 .spin i::after{top:80%}
-.pm.me5 .spin i::after{clip-path:polygon(10.00% 0.0%,90.00% 0.0%,92.20% 22.0%,7.80% 22.0%,2.20% 78.0%,97.80% 78.0%,100.00% 100.0%,0.00% 100.0%)}
-.pm.me5 .spin i{--pl:polygon(10.00% 0.0%,14.60% 0.0%,4.60% 100.0%,0.00% 100.0%);--pr:polygon(90.00% 0.0%,85.40% 0.0%,95.40% 100.0%,100.00% 100.0%)}
+.pm.me5 .spin i::after{clip-path:polygon(10.00% 0.0%,90.00% 0.0%,91.50% 15.0%,8.50% 15.0%,1.50% 85.0%,98.50% 85.0%,100.00% 100.0%,0.00% 100.0%)}
+.pm.me5 .spin i{--pl:polygon(10.00% 0.0%,13.00% 0.0%,3.00% 100.0%,0.00% 100.0%);--pr:polygon(90.00% 0.0%,87.00% 0.0%,97.00% 100.0%,100.00% 100.0%)}
 @media (prefers-reduced-motion:reduce){.pm .spin{animation:none;transform:rotateX(-12deg) rotateY(35deg)}}
 .lab>small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--sub);margin:14px 0 2px}
 .lab>small:first-child{margin-top:0}
