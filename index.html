@@ -532,7 +532,7 @@ var btn=document.getElementById('copy'),ok=document.getElementById('ok'),src=doc
 function done(){ok.textContent='복사됐어. 이제 AI 대화창에 붙여 넣어.';btn.textContent='다시 복사하기';}
 function fallback(){src.style.left='0';src.select();src.setSelectionRange(0,src.value.length);var r=false;try{r=document.execCommand('copy');}catch(e){}src.style.left='-9999px';btn.focus();if(r){done();}else{ok.textContent='복사가 막혔어. 버튼을 길게 눌러 다시 해 봐.';}}
 btn.addEventListener('click',function(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(src.value).then(done,fallback);}else{fallback();}});
-var sb=document.getElementById('share'),SU='https://nowtrending-kr.github.io/ai-position/',ST='너는 지금 몇 년도에 살고 있어? AI한테 붙여 넣으면 진단서로 나와. 3분이면 돼.';
+var sb=document.getElementById('share'),SU='https://nowtrending-kr.github.io/ai-position/',ST='지금 AI 쓰는 실력으로 2050년 네 계급이 정해진대. AI한테 붙여 넣으면 판정서로 나와. 3분이면 돼.';
 sb.addEventListener('click',function(){function cp(){function y(){sb.textContent='링크 복사됐어. 카톡에 붙여 넣어.';}function n(){sb.textContent=SU;}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(ST+' '+SU).then(y,n);}else{n();}}if(navigator.share){navigator.share({title:'오스마니 표 AI 내 위치 진단',text:ST,url:SU}).catch(function(e){if(!e||e.name!=='AbortError'){cp();}});}else{cp();}});
 </script>
 </body></html>
