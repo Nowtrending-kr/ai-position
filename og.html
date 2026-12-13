@@ -1,30 +1,34 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>미리보기 이미지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1200px;height:630px;background:#14122B;color:#fff;font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;overflow:hidden}
-.w{width:1200px;height:630px;padding:54px 80px;display:flex;flex-direction:column;justify-content:space-between;word-break:keep-all}
-.t{font-size:34px;font-weight:800;color:#A9A4E8}
-.q{font-size:92px;font-weight:800;line-height:1.15}
-.q b{color:#FFD84D}
-.map{display:flex;gap:14px}
-.map div{flex:1;text-align:center;background:#211E45;border-radius:18px;padding:14px 0;font-size:26px;color:#A9A4E8;line-height:1.3}
-.map div b{display:block;font-size:40px;color:#fff}
-.map .on{background:#FFD84D;color:#14122B;font-weight:800}
-.map .on b{color:#14122B}
-.s{font-size:30px;font-weight:700;color:#fff}
-.s b{color:#FFD84D}
+body{width:1200px;height:630px;background:#F4EFE3;color:#17150F;font-family:'Pretendard Variable','Pretendard','Malgun Gothic',sans-serif;overflow:hidden;word-break:keep-all}
+.w{width:1200px;height:630px;padding:44px 70px 40px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.top{display:flex;justify-content:space-between;font-size:24px;font-weight:700;letter-spacing:.08em;color:#7A7262;border-bottom:9px solid #17150F;padding-bottom:16px}
+.top b{color:#17150F}
+.q{font-size:104px;font-weight:900;letter-spacing:-.055em;line-height:1.04}
+.q em{font-style:normal;color:#E2711D}
+.stamp{position:absolute;right:70px;top:130px;width:200px;height:200px;border-radius:50%;border:9px solid #C2281C;outline:3px solid #C2281C;outline-offset:8px;color:#C2281C;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-11deg);font-weight:900;line-height:1.1;opacity:.9}
+.stamp b{font-size:48px;letter-spacing:-.03em}
+.stamp span{font-size:28px;letter-spacing:8px;margin-top:6px;border-top:3px solid #C2281C;padding-top:8px}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.tl::before{content:"";position:absolute;left:10%;right:10%;top:59px;height:5px;background:#17150F}
+.tl div{text-align:center}
+.tl b{display:block;height:40px;font-size:30px;font-weight:900;line-height:40px}
+.tl i{display:block;width:28px;height:28px;border-radius:50%;background:#F4EFE3;border:5px solid #17150F;margin:6px auto 10px;position:relative}
+.tl span{display:block;font-size:24px;font-weight:700;color:#7A7262}
 </style></head><body>
 <div class="w">
-  <div class="t">오스마니 표 AI 내 위치 진단</div>
-  <div class="q">너는 지금<br><b>몇 년도</b>에 살고 있어?</div>
-  <div class="map">
-    <div><b>2000</b>🦴 원시인</div>
-    <div><b>2012</b>🔁 반복 알바</div>
-    <div><b>2024</b>👷 현장 감독</div>
-    <div class="on"><b>2030</b>🏭 공장장</div>
-    <div><b>2040</b>🚀 총지휘자</div>
+  <div class="top"><span><b>오스마니 표</b> · AI 내 위치 진단</span><span>3분 · 질문 없음</span></div>
+  <div class="q">너는 지금<br><em>몇 년도</em>에 살고 있어?</div>
+  <div class="stamp"><b>20??년</b><span>판정</span></div>
+  <div class="tl">
+    <div><b>2000</b><i></i><span>원시인</span></div>
+    <div><b>2012</b><i></i><span>반복 알바</span></div>
+    <div><b>2024</b><i></i><span>현장 감독</span></div>
+    <div><b>2030</b><i></i><span>공장장</span></div>
+    <div><b>2040</b><i></i><span>총지휘자</span></div>
   </div>
-  <div class="s">평소 쓰는 AI한테 붙여 넣으면 <b>진단서</b>로 나옴 · 3분</div>
 </div>
 </body></html>
